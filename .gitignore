@@ -6,6 +6,10 @@ __pycache__/
 # C extensions
 *.so
 
+# Worktree
+wt/*
+!wt/README.md
+
 # Distribution / packaging
 *report/
 report*/

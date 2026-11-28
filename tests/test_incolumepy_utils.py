@@ -26,12 +26,13 @@ __author__ = '@britodfbr'  # pragma: no cover
 
 @pytest.mark.parametrize(
     'entrance',
-    (
+    [
         confproject,
         versionfile,
-    ),
+    ],
 )
-def test_file_exist(entrance):
+def test_file_exist(entrance) -> None:
+    """Test file exist."""
     assert entrance.is_file()
 
 
@@ -66,7 +67,8 @@ def test_file_exist(entrance):
         (('1.5.1', 'aaa'), '00010501.099999'),
     ],
 )
-def test_key_versions_2_sort(entrance, expected):
+def test_key_versions_2_sort(entrance, expected) -> None:
+    """Test key versions sort."""
     assert key_versions_2_sort(entrance) == expected
 
 
@@ -179,11 +181,12 @@ def test_key_versions_2_sort(entrance, expected):
                 ('2019.5.1-beta9', 'aaa'),
                 ('2019.5.0', 'aaa'),
             ],
-            marks=pytest.mark.skipif(False, reason='Waiting..'),
+            marks=pytest.mark.skipif(condition=False, reason='Waiting..'),
         ),
     ],
 )
-def test_apply_key_versions_2_sort(entrance, reverse, expected):
+def test_apply_key_versions_2_sort(entrance, reverse, expected) -> None:
+    """Test apply key versions sort."""
     result = sorted(entrance.items(), key=key_versions_2_sort, reverse=reverse)
     assert result == expected
 
@@ -211,19 +214,20 @@ def test_apply_key_versions_2_sort(entrance, reverse, expected):
                 f'incolumepy.utils/-/tree/{__version__})\n'
                 '\n---\n'
                 f'## [0.2.0]\t &#8212; \t'
-                f'{dt.datetime.now().strftime("%F")}:\n  - Fake record\n'
+                f'{dt.datetime.now(dt.UTC).strftime("%F")}:\n  - Fake record\n'
                 f'## [0.1.1]\t &#8212; \t'
-                f'{dt.datetime.now().strftime("%F")}:\n  - Fake record\n'
+                f'{dt.datetime.now(dt.UTC).strftime("%F")}:\n  - Fake record\n'
                 f'## [0.1.1-rc.1]\t &#8212; \t'
-                f'{dt.datetime.now().strftime("%F")}:\n  - Fake record\n'
+                f'{dt.datetime.now(dt.UTC).strftime("%F")}:\n  - Fake record\n'
                 f'## [0.1.1-rc.0]\t &#8212; \t'
-                f'{dt.datetime.now().strftime("%F")}:\n  - Fake record\n'
+                f'{dt.datetime.now(dt.UTC).strftime("%F")}:\n  - Fake record\n'
                 f'## [0.1.1-alpha.0]\t &#8212; \t'
-                f'{dt.datetime.now().strftime("%F")}:\n  - Fake record\n'
-                f'## [0.1.0]\t &#8212; \t{dt.datetime.now().strftime("%F")}:'
+                f'{dt.datetime.now(dt.UTC).strftime("%F")}:\n  - Fake record\n'
+                f'## [0.1.0]\t &#8212; \t'
+                f'{dt.datetime.now(dt.UTC).strftime("%F")}:'
                 f'\n  - system\n'
                 f'## [0.0.1]\t &#8212; \t'
-                f'{dt.datetime.now().strftime("%F")}:\n  - Fake record\n'
+                f'{dt.datetime.now(dt.UTC).strftime("%F")}:\n  - Fake record\n'
                 '---\n\n'
                 '[0.1.1]: https://gitlab.com/development-incolume'
                 '/incolumepy.utils/-/compare/0.1.0...0.1.1\n'
@@ -241,7 +245,6 @@ def test_apply_key_versions_2_sort(entrance, reverse, expected):
                 '[0.0.1]: https://gitlab.com/development-incolume/'
                 'incolumepy.utils/-/compare/0.2.0...0.0.1\n'
             ),
-            # marks=pytest.mark.skip
         ),
         pytest.param(
             '0.1.0 system\n0.1.1 Fake record\n0.1.1-alpha.0 Fake record'
@@ -260,22 +263,26 @@ def test_apply_key_versions_2_sort(entrance, reverse, expected):
                 f'[incolumepy.utils](https://gitlab.com/development-incolume/'
                 f'incolumepy.utils/-/tree/{__version__})\n'
                 '\n---\n'
-                f'## [0.0.1]\t &#8212; \t{dt.datetime.now().strftime("%F")}:\n'
+                f'## [0.0.1]\t &#8212; \t'
+                f'{dt.datetime.now(dt.UTC).strftime("%F")}:\n'
                 '  - Fake record\n'
-                f'## [0.1.0]\t &#8212; \t{dt.datetime.now().strftime("%F")}:\n'
+                f'## [0.1.0]\t &#8212; \t'
+                f'{dt.datetime.now(dt.UTC).strftime("%F")}:\n'
                 '  - system\n'
                 f'## [0.1.1-alpha.0]\t &#8212; '
-                f'\t{dt.datetime.now().strftime("%F")}:\n'
+                f'\t{dt.datetime.now(dt.UTC).strftime("%F")}:\n'
                 '  - Fake record\n'
                 f'## [0.1.1-rc.0]\t &#8212; '
-                f'\t{dt.datetime.now().strftime("%F")}:\n'
+                f'\t{dt.datetime.now(dt.UTC).strftime("%F")}:\n'
                 '  - Fake record\n'
                 f'## [0.1.1-rc.1]\t &#8212; '
-                f'\t{dt.datetime.now().strftime("%F")}:\n'
+                f'\t{dt.datetime.now(dt.UTC).strftime("%F")}:\n'
                 '  - Fake record\n'
-                f'## [0.1.1]\t &#8212; \t{dt.datetime.now().strftime("%F")}:\n'
+                f'## [0.1.1]\t &#8212; \t'
+                f'{dt.datetime.now(dt.UTC).strftime("%F")}:\n'
                 '  - Fake record\n'
-                f'## [0.2.0]\t &#8212; \t{dt.datetime.now().strftime("%F")}:\n'
+                f'## [0.2.0]\t &#8212; \t'
+                f'{dt.datetime.now(dt.UTC).strftime("%F")}:\n'
                 '  - Fake record\n'
                 '---\n'
                 '\n'
@@ -298,7 +305,6 @@ def test_apply_key_versions_2_sort(entrance, reverse, expected):
                 'https://gitlab.com/development-incolume/incolumepy.utils/-'
                 '/compare/0.2.0...0.0.1\n'
             ),
-            # marks=pytest.mark.skip,
         ),
         pytest.param(
             '',
@@ -319,7 +325,6 @@ def test_apply_key_versions_2_sort(entrance, reverse, expected):
                 '---\n'
                 '\n'
             ),
-            # marks=pytest.mark.skip,
         ),
         pytest.param(
             '',
@@ -341,7 +346,6 @@ def test_apply_key_versions_2_sort(entrance, reverse, expected):
                 '---\n'
                 '\n'
             ),
-            # marks=pytest.mark.skip,
         ),
         pytest.param(
             '0.0.1 initial\nwip fake record\nWIP nihil'
@@ -363,12 +367,13 @@ def test_apply_key_versions_2_sort(entrance, reverse, expected):
                 '\n'
                 '---\n'
                 f'## [v0.1.0]\t &#8212; '
-                f'\t{dt.datetime.now().strftime("%F")}:\n'
+                f'\t{dt.datetime.now(dt.UTC).strftime("%F")}:\n'
                 '  - record\n'
                 f'## [0.1.0-alpha.0]\t &#8212; '
-                f'\t{dt.datetime.now().strftime("%F")}:\n'
+                f'\t{dt.datetime.now(dt.UTC).strftime("%F")}:\n'
                 '  - dev fake\n'
-                f'## [0.0.1]\t &#8212; \t{dt.datetime.now().strftime("%F")}:\n'
+                f'## [0.0.1]\t &#8212; \t'
+                f'{dt.datetime.now(dt.UTC).strftime("%F")}:\n'
                 '  - initial\n'
                 '---\n'
                 '\n'
@@ -379,7 +384,6 @@ def test_apply_key_versions_2_sort(entrance, reverse, expected):
                 'https://gitlab.com/development-incolume/incolumepy.utils/-'
                 '/compare/0.1.0-alpha.0...v0.1.0\n'
             ),
-            # marks=pytest.mark.skip,
         ),
         pytest.param(
             'v0.0.1 Added: initial'
@@ -411,46 +415,46 @@ def test_apply_key_versions_2_sort(entrance, reverse, expected):
                 '\n'
                 '---\n'
                 f'## [v0.1.0]\t &#8212; '
-                f'\t{dt.datetime.now().strftime("%F")}:\n'
+                f'\t{dt.datetime.now(dt.UTC).strftime("%F")}:\n'
                 '  - Added: record\n'
                 f'## [v0.1.0-alpha.1]\t &#8212; '
-                f'\t{dt.datetime.now().strftime("%F")}:\n'
+                f'\t{dt.datetime.now(dt.UTC).strftime("%F")}:\n'
                 '  - Deprecated: ass\n'
                 f'## [v0.1.0-alpha.0]\t &#8212; '
-                f'\t{dt.datetime.now().strftime("%F")}:\n'
+                f'\t{dt.datetime.now(dt.UTC).strftime("%F")}:\n'
                 '  - Changed: dev fake\n'
                 f'## [v0.0.1]\t &#8212; '
-                f'\t{dt.datetime.now().strftime("%F")}:\n'
+                f'\t{dt.datetime.now(dt.UTC).strftime("%F")}:\n'
                 '  - Added: initial\n'
                 f'## [v0.0.1-rc.21]\t &#8212; '
-                f'\t{dt.datetime.now().strftime("%F")}:\n'
+                f'\t{dt.datetime.now(dt.UTC).strftime("%F")}:\n'
                 '  - Deprecated: as\n'
                 f'## [v0.0.1-rc.12]\t &#8212; '
-                f'\t{dt.datetime.now().strftime("%F")}:\n'
+                f'\t{dt.datetime.now(dt.UTC).strftime("%F")}:\n'
                 '  - Removed: as\n'
                 f'## [v0.0.1-rc.11]\t &#8212; '
-                f'\t{dt.datetime.now().strftime("%F")}:\n'
+                f'\t{dt.datetime.now(dt.UTC).strftime("%F")}:\n'
                 '  - Changed: as\n'
                 f'## [v0.0.1-rc.3]\t &#8212; '
-                f'\t{dt.datetime.now().strftime("%F")}:\n'
+                f'\t{dt.datetime.now(dt.UTC).strftime("%F")}:\n'
                 '  - Added: as\n'
                 f'## [v0.0.1-rc.2]\t &#8212; '
-                f'\t{dt.datetime.now().strftime("%F")}:\n'
+                f'\t{dt.datetime.now(dt.UTC).strftime("%F")}:\n'
                 '  - Fixed: as\n'
                 f'## [v0.0.1-rc.1]\t &#8212; '
-                f'\t{dt.datetime.now().strftime("%F")}:\n'
+                f'\t{dt.datetime.now(dt.UTC).strftime("%F")}:\n'
                 '  - as\n'
                 f'## [v0.0.1-rc.0]\t &#8212; '
-                f'\t{dt.datetime.now().strftime("%F")}:\n'
+                f'\t{dt.datetime.now(dt.UTC).strftime("%F")}:\n'
                 '  - Fixed: as\n'
                 f'## [v0.0.1-alpha.0]\t &#8212; '
-                f'\t{dt.datetime.now().strftime("%F")}:\n'
+                f'\t{dt.datetime.now(dt.UTC).strftime("%F")}:\n'
                 '  - Security: as\n'
                 f'## [v0.0.1-beta.0]\t &#8212; '
-                f'\t{dt.datetime.now().strftime("%F")}:\n'
+                f'\t{dt.datetime.now(dt.UTC).strftime("%F")}:\n'
                 '  - Added: a\n'
                 f'## [v0.0.1-dev.0]\t &#8212; '
-                f'\t{dt.datetime.now().strftime("%F")}:\n'
+                f'\t{dt.datetime.now(dt.UTC).strftime("%F")}:\n'
                 '  - Changed: asd\n'
                 '---\n'
                 '\n'
@@ -494,7 +498,6 @@ def test_apply_key_versions_2_sort(entrance, reverse, expected):
                 'https://gitlab.com/development-incolume/incolumepy.utils/-'
                 '/compare/v0.0.1-rc.12...v0.0.1-rc.21\n'
             ),
-            # marks=pytest.mark.skip,
         ),
     ],
 )
@@ -504,33 +507,34 @@ def test_update_changelog(
     str_testing,
     reverse,
     expected,
-):
+) -> None:
+    """Test update changelog."""
     file = temp_file_name.with_suffix('.md')
-    # print(file)
     entrance = {'changelog_file': file, 'reverse': reverse}
     class_mocker.patch(
         'subprocess.getoutput',
         side_effect=[
             str_testing,
-            *repeat(dt.datetime.now().strftime('%F'), 20),
+            *repeat(dt.datetime.now(dt.UTC).strftime('%F'), 20),
         ],
     )
     update_changelog(**entrance)
     assert file.read_text() == expected
 
 
-def test_update_changelog_deprecated(temp_file_name):
+def test_update_changelog_deprecated(temp_file_name) -> None:
+    """Test update changelog deprecated."""
     with pytest.raises(
         expected_exception=NotImplementedError,
-        match='This function was replaced. '
-        'Use incolumepy.utils.changelog.update_changelog',
+        match=r'This function was replaced\. '
+        r'Use incolumepy\.utils\.changelog\.update_changelog',
     ):
         update_changelog(changelog_file=temp_file_name)
 
 
 @pytest.mark.parametrize(
     ['entrance', 'expected'],
-    (
+    [
         ('incolumepy.package.module', ['incolumepy', 'incolumepy.package']),
         (
             'incolumepy.package.subpackage.module',
@@ -540,48 +544,34 @@ def test_update_changelog_deprecated(temp_file_name):
                 'incolumepy.package.subpackage',
             ],
         ),
-        ('incolumepy.package.module', ['incolumepy', 'incolumepy.package']),
         ('incolumepy.package', ['incolumepy']),
         ('incolumepy', ['incolumepy']),
         (None, []),
-    ),
+    ],
 )
-def test_namespace(entrance, expected):
+def test_namespace(entrance, expected) -> None:
+    """Test namespace."""
     assert namespace(entrance) == expected
     # if entrance:
-    #     assert namespace(entrance) == expected
-    # else:
     #     with pytest.raises(expected_exception=ValueError, match=""):
-    #         namespace(entrance)
 
 
-def test_logger(temp_file_name):
+def test_logger(temp_file_name) -> None:
+    """Test logger."""
     logg = logger(filelog=temp_file_name)
     assert isinstance(logg, logging.Logger)
 
 
 # def test_logger(caplog, temp_file_name):
-#    l = logger(filelog=temp_file_name)
-#    l.debug('debug')
-#    l.info('info')
-#    l.error('error')
-#    l.warn('warn')
-#    assert temp_file_name.exists()
 #
 #
 # def test_func(temp_file_name, caplog):
-#    LOGGER = logger(filelog=temp_file_name)
-#    LOGGER.debug('Testing now.')
 #    assert 'Testing now.' in caplog.text
 #
 #
 # class SpamTest:
 #    @pytest.fixture(autouse=True)
 #    def inject_fixtures(self, caplog):
-#        self._caplog = caplog
 #
 #    def test_eggs(self, temp_file_name):
-#        LOGGER = logger(filelog=temp_file_name)
 #        with self._caplog.at_level(logging.INFO):
-#            LOGGER.info('info bacon')
-#            assert self._caplog.records[0].message == 'bacon'
