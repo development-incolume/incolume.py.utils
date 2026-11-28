@@ -1,6 +1,6 @@
 [project]
 name = "incolume.py.utils"
-version = "3.2.0"
+version = "3.3.0a1"
 description = "package incolume.py.utils"
 readme = "README.md"
 keywords = ['python', 'utils', 'incolume']
@@ -25,6 +25,11 @@ dependencies = [
     "tomli",
     "tqdm",
 ]
+
+[project.urls]
+Homepage = "https://github.com/development-incolume/incolume.py.utils"
+Repository = "https://github.com/development-incolume/incolume.py.utils"
+Tracker = "https://github.com/development-incolume/incolume.py.utils/issues"
 
 [dependency-groups]
 dev = [

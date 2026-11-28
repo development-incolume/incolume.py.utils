@@ -25,7 +25,11 @@ This file was automatically generated for [incolume.py.changelog](https://github
   - Em caso de vulnerabilidades.;
   - Em caso de vulnerabilidades.;
 
-## [3.20]	 &#8212; 	2026-11-28:
+## [3.2.1]	 &#8212; 	2026-11-28:
+### Changed
+  - Workflow dispatch configurado para CI/CD;
+
+## [3.2.0]	 &#8212; 	2026-11-28:
 ### Added
   - Verificação de tipos com ty;
   - Hooks Git via pre-commit com plugin incolume.py.githooks;
@@ -42,22 +46,6 @@ This file was automatically generated for [incolume.py.changelog](https://github
 ### Removed
   - Compatibilidade com versões obsoletas do Python (3.7, 3.8, 3.9 e 3.10);
   - Ferramentas substituídas (blue, black e pylint);
-
-## [3.2.0]	 &#8212; 	2026-11-28:
-### Added
-  - Verificação de tipos com ty;
-  - Hooks Git via pre-commit com plugin incolume.py.githooks;
-  - Estrutura de worktrees para desenvolvimento;
-### Changed
-  - Configurações do projeto centralizadas e refinadas;
-  - Módulos reestruturados e nomenclatura padronizada;
-  - Suporte a versões antigas do Python descontinuado;
-  - Quality assurance com lint, tipagem e testes automatizados;
-### Fixed
-  - Divulgação de métodos públicos;
-  - Lint e formatação de código;
-### Removed
-  - Compatibilidade com versões obsoletas do Python;
 
 ## [3.1.0]	 &#8212; 	2026-03-16:
 ### Deprecated
@@ -527,5 +515,5 @@ This file was automatically generated for [incolume.py.changelog](https://github
 [3.0.0]: https://github.com/development-incolume/incolume.py.utils/compare/3.0.0rc1...3.0.0
 [3.1.0]: https://github.com/development-incolume/incolume.py.utils/compare/3.0.0...3.1.0
 [3.2.0]: https://github.com/development-incolume/incolume.py.utils/compare/3.1.0...3.2.0
-[3.20]: https://github.com/development-incolume/incolume.py.utils/compare/3.2.0...3.20
-[WIP]: https://github.com/development-incolume/incolume.py.utils/compare/3.20...WIP
+[3.2.1]: https://github.com/development-incolume/incolume.py.utils/compare/3.2.0...3.2.1
+[WIP]: https://github.com/development-incolume/incolume.py.utils/compare/3.2.1...WIP
