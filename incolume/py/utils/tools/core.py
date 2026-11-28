@@ -38,6 +38,8 @@ def key_versions_2_sort(
 
     def _extract() -> str:
         values = get_major_minor_patch_build.search(x[0])
+        if values is None:
+            raise AttributeError
         major = values.group(1)  # type: ignore[union-attr]
         minor = values.group(2)  # type: ignore[union-attr]
         patch = values.group(3)  # type: ignore[union-attr]
