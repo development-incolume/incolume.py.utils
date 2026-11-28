@@ -1,6 +1,6 @@
 [project]
 name = "incolume.py.utils"
-version = "3.2.0a1"
+version = "3.2.0a2"
 description = "package incolume.py.utils"
 readme = "README.md"
 keywords = ['python', 'utils', 'incolume']
