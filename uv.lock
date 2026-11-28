@@ -1242,7 +1242,7 @@ provides-extras = ["notebook", "cli", "all"]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "incolume-py-changelog", marker = "python_full_version >= '3.9'", specifier = ">=0.8.0" },
+    { name = "incolume-py-changelog" },
     { name = "mypy", specifier = ">=0.931" },
     { name = "pre-commit", specifier = ">=4.3.0" },
     { name = "pytest-cov", specifier = ">=5.0.0" },

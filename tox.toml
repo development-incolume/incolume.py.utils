@@ -1,5 +1,5 @@
 requires = ["tox>=4.19", "uv>=0.11.0"]
-env_list = ["3.14", "3.13", "3.12", "3.11", "typing"]
+env_list = ["3.15", "3.14", "3.13", "3.12", "3.11", "typing"]
 
 # Core configuration for all test environments (fallback defaults)
 [env_run_base]
@@ -25,7 +25,7 @@ deps = [
 ]
 commands = [
     ["ruff", "check", "--fix", "tests/", "incolume/"],
-    ["ruff", "format", "tests/", "incolume/"]
+    ["ruff", "format", "--check", "tests/", "incolume/"]
 ]
 
 [env.typing]
