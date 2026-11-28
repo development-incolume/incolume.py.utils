@@ -126,7 +126,7 @@ def logger(
     reason='Use pathlib.Path.read_text or pathlib.Path.read_bytes.',
     version='2.6.0a0',
 )
-def read(*rnames: str) -> str:
+def read(*rnames: str | Path) -> str:
     """Return content from file informed in '*rnames'.
 
     :param rnames:
