@@ -5,6 +5,7 @@
 __author__ = '@britodfbr'  # pragma: no cover
 
 import re
+import sys
 
 
 def check_url(url: str) -> bool:
@@ -13,9 +14,9 @@ def check_url(url: str) -> bool:
     :param url: Url to check.
     :return: True if valid URL.
 
-    >>> check_url("http://www.example.com")
+    >>> check_url('http://www.example.com')
     True
-    >>> check_url("example.com")
+    >>> check_url('example.com')
     False
     >>> check_url('https://localhost')
     True
@@ -44,10 +45,11 @@ def check_url(url: str) -> bool:
 
 def identify_dom_url(
     url: str,
-    lista_dominio: list[str] = None,
+    lista_dominio: list[str] | None = None,
+    *,
     verboso: bool = False,
 ) -> str:
-    """Locate match standard on url by lista_dominio, ideal for use into pandas.
+    """Locate match standard on url by lista_dominio.
 
     :param url: referida url
     :param verboso: verbosity mode
@@ -55,13 +57,19 @@ def identify_dom_url(
         default ['planalto', 'camara', 'senado']
     :return: dominio
 
-    >>> identify_dom_url('https://www2.camara.leg.br/legin/fed/carreg_sn/anterioresa1824/cartaregia-39331-10-julho-1818-569289-publicacaooriginal-92518-pe.html')
+    >>> identify_dom_url(
+    ...     'https://www2.camara.leg.br/legin/fed/carreg_sn/anterioresa1824/cartaregia-39331-10-julho-1818-569289-publicacaooriginal-92518-pe.html'
+    ... )
     'camara'
 
-    >>> identify_dom_url('https://www.planalto.gov.br/ccivil_03/leis/lim/lim-26-8-1826.htm')
+    >>> identify_dom_url(
+    ...     'https://www.planalto.gov.br/ccivil_03/leis/lim/lim-26-8-1826.htm'
+    ... )
     'planalto'
 
-    >>> identify_dom_url('http://legis.senado.leg.br/norma/416863/publicacao/15637291')
+    >>> identify_dom_url(
+    ...     'http://legis.senado.leg.br/norma/416863/publicacao/15637291'
+    ... )
     'senado'
 
     >>> identify_dom_url('https://www.google.com.br')
@@ -70,7 +78,7 @@ def identify_dom_url(
     'google'
 
     >>> identify_dom_url('https://google.com', verboso=True)
-    args: (url: https://google.com, lista_dominio: ['planalto', 'camara', 'senado'])
+    args:url=https://google.com, lista_dominio=['planalto', 'camara', 'senado']
     ''
 
     >>> identify_dom_url('https://google.com', ['google'], True)
@@ -79,7 +87,7 @@ def identify_dom_url(
     """
     lista_dominio = lista_dominio or ['planalto', 'camara', 'senado']
     if verboso:
-        print(f'args: (url: {url}, lista_dominio: {lista_dominio})')
+        sys.stdout.write(f'args:url={url}, lista_dominio={lista_dominio}\n')
     for dominio in lista_dominio:
         if re.compile(dominio).search(url):
             return str(dominio)

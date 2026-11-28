@@ -12,32 +12,32 @@ from incolume.py.utils.files import realfilename
 
 __author__ = '@britodfbr'  # pragma: no cover
 test_dir = Path(gettempdir()) / Path(__file__).stem
-# rmtree(test_dir.as_posix(), ignore_errors=True)
-# test_dir.mkdir(exist_ok=True, parents=True)
 
 
 @pytest.mark.parametrize(
-    ('entrance', 'expected'),
+    ['entrance', 'expected'],
     [
         ('version.txt', True),
         ('README.md', True),
     ],
 )
-def test_realfilename_not_null(entrance, expected, caplog):
+def test_realfilename_not_null(entrance, expected, caplog) -> None:
     """Verify realfilename is not None."""
+    _ = (expected, caplog)
     assert realfilename(entrance) is not None
 
 
 @pytest.mark.skip(reason='Only skip.')
 @pytest.mark.parametrize(
-    ('entrance', 'expected'),
+    ['entrance', 'expected'],
     [
         ('version.txt', True),
         ('README.txt', True),
     ],
 )
-def test_realfilename_suggested_name(entrance, expected, caplog):
+def test_realfilename_suggested_name(entrance, expected, caplog) -> None:
     """Verify realfilename suggested name on log."""
+    _ = expected
     caplog.set_level(logging.INFO)
     assert realfilename(entrance)
     assert caplog.messages == []
@@ -57,7 +57,7 @@ def test_realfilename_suggested_name(entrance, expected, caplog):
 
 
 @pytest.mark.parametrize(
-    ('entrance', 'expected'),
+    ['entrance', 'expected'],
     [
         # filebase sem extensão > .dat
         (
@@ -104,19 +104,18 @@ def test_realfilename_suggested_name(entrance, expected, caplog):
         ),
     ],
 )
-def test_realfilename_sugestion_name(entrance, expected):
+def test_realfilename_sugestion_name(entrance, expected) -> None:
     """Verify realfilename with parameters."""
     assert realfilename(**entrance).as_posix() == expected
 
 
 @pytest.mark.parametrize(
-    ('filebase', 'entrance', 'fileoutput'),
+    ['filebase', 'entrance', 'fileoutput'],
     [
         pytest.param(
             test_dir / 'teste' / 'report.json',
             {},
             'report_05.json',
-            # marks=pytest.mark.skip(reason="Ops...")
         ),
         # filebase .json > .txt
         pytest.param(
@@ -125,7 +124,6 @@ def test_realfilename_sugestion_name(entrance, expected):
                 'separador': False,
             },
             'lll05.json',
-            # marks=pytest.mark.skip(reason="Ops...")
         ),
         # filebase .json > .txt
         pytest.param(
@@ -134,7 +132,6 @@ def test_realfilename_sugestion_name(entrance, expected):
                 'separador': True,
             },
             'report_05.log',
-            # marks=pytest.mark.skip(reason="Ops...")
         ),
         pytest.param(
             test_dir / 'registro.xml',
@@ -146,7 +143,9 @@ def test_realfilename_sugestion_name(entrance, expected):
         ),
     ],
 )
-def test_realfilename_with_exists_files(entrance, filebase, fileoutput):
+def test_realfilename_with_exists_files(
+    entrance, filebase, fileoutput
+) -> None:
     """Verify realfilename with parameters and exists files."""
     entrance['filebase'] = filebase.as_posix()
 
@@ -162,31 +161,27 @@ def test_realfilename_with_exists_files(entrance, filebase, fileoutput):
 
 @pytest.mark.skip(reason='Only skip.')
 @pytest.mark.parametrize(
-    ('filebase', 'entrance', 'expected'),
+    ['filebase', 'entrance', 'expected'],
     [
         pytest.param(
             test_dir / 'test' / 'teste' / 'testes' / 'file.md',
             {'separador': False, 'ext': 'sh'},
             'file01.sh',
-            # marks=pytest.mark.skip(reason="Only skip")
         ),
         pytest.param(
             test_dir / 'test' / 'file.md',
             {'separador': False, 'ext': 'xml'},
             'file01.xml',
-            # marks=pytest.mark.skip(reason="Only skip")
         ),
         pytest.param(
             test_dir / 'file.md',
             {'separador': False, 'ext': 'bash'},
             'file01.bash',
-            # marks=pytest.mark.skip(reason="Only skip")
         ),
         pytest.param(
             test_dir / 'file.md',
             {'separador': True, 'ext': 'dat'},
             'file_01.dat',
-            # marks=pytest.mark.skip(reason="Only skip")
         ),
         pytest.param(
             test_dir / 'file.md',
@@ -196,47 +191,41 @@ def test_realfilename_with_exists_files(entrance, filebase, fileoutput):
                 'ext': 'log',
             },
             'file0001.log',
-            # marks=pytest.mark.skip(reason="Only skip")
         ),
         pytest.param(
             test_dir / 'filename.txt',
             {'digits': 5, 'ext': 'log', 'separador': True},
             'filename_00001.log',
-            # marks=pytest.mark.skip(reason="Not implemented yet."),
         ),
         pytest.param(
             test_dir / 'filename.txt',
             {'digits': 5, 'ext': 'csv', 'separador': True},
             'filename_00001.csv',
-            # marks=pytest.mark.skip(reason="Not implemented yet."),
         ),
         pytest.param(
             test_dir / 'filename.txt',
             {'digits': 3, 'ext': 'log', 'separador': True},
             'filename_001.log',
-            # marks=pytest.mark.skip(reason="Not implemented yet."),
         ),
         pytest.param(
             test_dir / 'filename.txt',
             {'digits': 4, 'ext': 'log', 'separador': True},
             'filename_0001.log',
-            # marks=pytest.mark.skip(reason="Not implemented yet."),
         ),
         pytest.param(
             test_dir / 'filename.txt',
             {'digits': 1, 'ext': 'log', 'separador': True},
             'filename_1.log',
-            # marks=pytest.mark.skip(reason="Not implemented yet."),
         ),
         pytest.param(
             test_dir / 'filename.log',
             {'ext': 'md', 'separador': True},
             'filename_01.md',
-            # marks=pytest.mark.skip(reason="Not implemented yet."),
         ),
     ],
 )
-def test_realfilename_digits_output(filebase, entrance, expected):
+def test_realfilename_digits_output(filebase, entrance, expected) -> None:
+    """Verify realfilename digits output."""
     filebase.parent.mkdir(exist_ok=True, parents=True)
     filebase.with_suffix(f'.{entrance["ext"]}').write_text('')
     entrance['filebase'] = filebase.as_posix()
@@ -245,63 +234,54 @@ def test_realfilename_digits_output(filebase, entrance, expected):
 
 
 @pytest.mark.parametrize(
-    ('filebase', 'entrance'),
+    ['filebase', 'entrance'],
     [
         pytest.param(
             test_dir / 'filename.txt',
             {'digits': 1, 'ext': 'log', 'separador': False},
-            # marks=pytest.mark.skip(reason="Not implemented yet."),
         ),
         pytest.param(
             test_dir / 'filename.txt',
             {'digits': 1, 'ext': 'log', 'separador': True},
-            # marks=pytest.mark.skip(reason="Not implemented yet."),
         ),
         pytest.param(
             test_dir / 'filename.txt',
             {'ext': 'log', 'separador': False},
-            # marks=pytest.mark.skip(reason="Not implemented yet."),
         ),
         pytest.param(
             test_dir / 'filename.txt',
             {'ext': 'log', 'separador': True},
-            # marks=pytest.mark.skip(reason="Not implemented yet."),
         ),
         pytest.param(
             test_dir / 'filename.txt',
             {'digits': 3, 'ext': 'log', 'separador': False},
-            # marks=pytest.mark.skip(reason="Not implemented yet."),
         ),
         pytest.param(
             test_dir / 'filename.txt',
             {'digits': 3, 'ext': 'log', 'separador': True},
-            # marks=pytest.mark.skip(reason="Not implemented yet."),
         ),
         pytest.param(
             test_dir / 'filename.txt',
             {'digits': 4, 'ext': 'log', 'separador': False},
-            # marks=pytest.mark.skip(reason="Not implemented yet."),
         ),
         pytest.param(
             test_dir / 'filename.txt',
             {'digits': 4, 'ext': 'log', 'separador': True},
-            # marks=pytest.mark.skip(reason="Not implemented yet."),
         ),
         pytest.param(
             test_dir / 'filename.txt',
             {'digits': 5, 'ext': 'log', 'separador': False},
-            # marks=pytest.mark.skip(reason="Not implemented yet."),
         ),
         pytest.param(
             test_dir / 'filename.txt',
             {'digits': 5, 'ext': 'log', 'separador': True},
-            # marks=pytest.mark.skip(reason="Not implemented yet."),
         ),
     ],
 )
-def test_realfilename_exists(filebase, entrance):
+def test_realfilename_exists(filebase, entrance) -> None:
+    """Verify realfilename exists."""
     entrance['filebase'] = filebase.as_posix()
     file = Path(realfilename(**entrance))
-    file.write_text(' ')
+    file.write_text(' ', encoding='utf-8')
     assert file.is_file() is True
     file.unlink()

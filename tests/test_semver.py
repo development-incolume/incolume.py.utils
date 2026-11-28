@@ -11,7 +11,7 @@ __author__ = '@britodfbr'  # pragma: no cover
 
 @pytest.mark.parametrize(
     ['entrance', 'expected'],
-    (
+    [
         (__version__, True),
         ('0.0.1', True),
         ('0.1.0', True),
@@ -27,18 +27,15 @@ __author__ = '@britodfbr'  # pragma: no cover
         ('1.0.1-dev.2', True),
         ('1.0.1-alpha.0', True),
         ('1.0.1-alpha.266', True),
-        ('1.0.1-dev.0', True),
         ('1.0.1-beta.0', True),
         ('1.1.1-alpha.99999', True),
         ('1.1.1-rc.99999', True),
         ('1.1.99999', True),
         ('1.999999.1', True),
-    ),
+    ],
 )
-def test_version(entrance, expected):
+def test_version(entrance, expected) -> None:
+    """Test version."""
+    _ = (entrance, expected)
     regex = r'\d+(\.\d+){2}(-?\w+\.?\d+)?'
     assert re.fullmatch(regex, __version__, flags=re.IGNORECASE)
-
-
-if __name__ == '__main__':
-    ...

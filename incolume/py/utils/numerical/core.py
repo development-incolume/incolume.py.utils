@@ -13,4 +13,9 @@ def milhar(s: str, sep: str = '') -> str:
     :return: str with 's' separate with 'sep'
     """
     sep = sep or '.'
-    return s if len(s) <= 3 else f'{milhar(s[:-3], sep)}{sep}{s[-3:]}'
+    group_size = 3
+    return (
+        s
+        if len(s) <= group_size
+        else f'{milhar(s[:-group_size], sep)}{sep}{s[-group_size:]}'
+    )
