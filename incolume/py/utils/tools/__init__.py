@@ -61,7 +61,7 @@ def key_versions_2_sort(
     version='2.6.0-alpha.4',
 )
 def update_changelog(
-    changelog_file: Union[str, Path],
+    changelog_file: str | Path,
     reverse: bool = True,
     urlcompare: str = '',
 ):
@@ -126,11 +126,11 @@ def read(*rnames):
     'incolumepy.utils'
 
     """
-    with open(os.path.join(os.path.dirname(__file__), *rnames)) as f:
+    with Path(os.path.join(os.path.dirname(__file__), *rnames)).open() as f:
         return f.read().strip()
 
 
-def namespace(package_name: str) -> List[str]:
+def namespace(package_name: str) -> list[str]:
     """Return the namespace.
 
     Example:
@@ -154,7 +154,7 @@ def namespace(package_name: str) -> List[str]:
 
     """
     logging.debug('package_name=%s', package_name)
-    result: List[Any] = []
+    result: list[Any] = []
     temp = ''
     try:
         bits = package_name.split('.')

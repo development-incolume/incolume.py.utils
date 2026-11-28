@@ -38,7 +38,3 @@ __author__ = '@britodfbr'  # pragma: no cover
 def test_version(entrance, expected):
     regex = r'\d+(\.\d+){2}(-?\w+\.?\d+)?'
     assert re.fullmatch(regex, __version__, flags=re.IGNORECASE)
-
-
-if __name__ == '__main__':
-    ...

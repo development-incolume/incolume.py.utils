@@ -51,12 +51,12 @@ def ll(path='.', ext=None, string=True, recursive=False):  # pragma: no cover
         return [
             (path, nome)
             for nome in os.listdir(path)
-            if os.path.isfile(os.path.join(path, nome))
+            if Path(os.path.join(path, nome)).is_file()
         ]
     return [
         os.path.join(path, nome)
         for nome in os.listdir(path)
-        if os.path.isfile(os.path.join(path, nome))
+        if Path(os.path.join(path, nome)).is_file()
     ]
 
 
@@ -102,7 +102,9 @@ def realfilename(filebase, ext=None, digits=2, separador=True) -> Path:
 
     dir_name = os.path.dirname(filebase)
     # print(dir)
-    os.makedirs(os.path.abspath(dir_name), exist_ok=True, mode=0o777)
+    Path(os.path.abspath(dir_name)).mkdir(
+        mode=0o777, exist_ok=True, parents=True
+    )
 
     if separador:
         sep = '_'
@@ -117,7 +119,7 @@ def realfilename(filebase, ext=None, digits=2, separador=True) -> Path:
                 filename = (
                     '{}{}{:0>%s}.{}' % digits  # pylint: disable=C0209
                 ).format(filebase, sep, count, ext)
-            if os.path.isfile(filename):
+            if Path(filename).is_file():
                 raise OSError('Arquivo existente: ', filename)
             logging.debug('Nome sugerido: %s', filebase)
             return Path(filename)
