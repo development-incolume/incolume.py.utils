@@ -105,7 +105,7 @@ def realfilename(
     count = 0
     sufix = {'default': 'txt', 0: 'txt', 1: None, 2: None}
 
-    if len(filebase.split('.')) > 1:
+    if len(str(filebase).split('.')) > 1:
         prefix = Path(Path(filebase).parent).resolve()
         basename = Path(filebase).name
 

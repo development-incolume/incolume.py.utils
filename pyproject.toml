@@ -110,6 +110,15 @@ exclude = [
 
 [tool.poetry.group.qa.dependencies]
 
+[tool.mypy]
+python_version = "3.11"
+namespace_packages = true
+explicit_package_bases = true
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_redundant_casts = true
+strict_equality = true
+
 [build-system]
 requires = ["poetry-core>=1.0.0"]
 build-backend = "poetry.core.masonry.api"

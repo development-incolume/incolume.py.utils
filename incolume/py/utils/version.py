@@ -3,11 +3,10 @@
 from contextlib import suppress
 from pathlib import Path
 
-with suppress(ImportError, ModuleNotFoundError):
+try:
     import tomllib as tomli  # type: ignore[import]
-
-with suppress(ImportError, ModuleNotFoundError):
-    import tomli  # type: ignore[import]
+except (ImportError, ModuleNotFoundError):
+    import tomli  # type: ignore[import,no-redef]
 
 confproject = Path(__file__).parents[3] / 'pyproject.toml'
 # Note: __file__ is now version.py in package dir, parents[2] = project root?
