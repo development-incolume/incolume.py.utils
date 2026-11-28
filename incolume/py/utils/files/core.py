@@ -5,6 +5,7 @@
 import logging
 import os
 from pathlib import Path
+from typing import Any
 
 from deprecated import deprecated
 
@@ -24,7 +25,7 @@ def ll(  # pragma: no cover
     *,
     string: bool = True,
     recursive: bool = False,
-) -> list:
+) -> list[Any]:
     """Recursive or single list of file on directory.
 
     recursive=True return list recursive,

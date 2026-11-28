@@ -5,9 +5,10 @@ import sys
 from collections.abc import Callable
 from functools import wraps
 from time import time
+from typing import Any
 
 
-def nonexequi(a_func: Callable) -> Callable:
+def nonexequi(a_func: Callable[..., Any]) -> Callable[..., Any]:
     """Decorate when apply over def.
 
     the def dont work, but return a message informing that skip.
@@ -18,13 +19,18 @@ def nonexequi(a_func: Callable) -> Callable:
 
     @wraps(a_func)
     def wrap_the_function(*args: object, **kwargs: object) -> str:
-        logging.debug('%s(%s, %s).', a_func.__name__, args, kwargs)
-        return f'Skiped: {a_func.__name__}'
+        logging.debug(
+            '%s(%s, %s).',
+            getattr(a_func, '__name__', '<callable>'),
+            args,
+            kwargs,
+        )
+        return f'Skiped: {getattr(a_func, "__name__", "<callable>")}'
 
     return wrap_the_function
 
 
-def time_it(func: Callable) -> Callable:
+def time_it(func: Callable[..., Any]) -> Callable[..., Any]:
     """Retorne a string with execution time.
 
     :param func: instance of Function
@@ -36,7 +42,8 @@ def time_it(func: Callable) -> Callable:
         start = time()
         result = func(*args, **kwargs)
         end = time()
-        sys.stdout.write(f'{func.__name__}: {1000 * (end - start):3.5f} ms\n')
+        func_name = getattr(func, '__name__', '<callable>')
+        sys.stdout.write(f'{func_name}: {1000 * (end - start):3.5f} ms\n')
         return result
 
     return wrapper
