@@ -26,6 +26,11 @@ dependencies = [
     "tqdm",
 ]
 
+[project.urls]
+Homepage = "https://github.com/development-incolume/incolume.py.utils"
+Repository = "https://github.com/development-incolume/incolume.py.utils"
+Tracker = "https://github.com/development-incolume/incolume.py.utils/issues"
+
 [dependency-groups]
 dev = [
     "incolume-py-changelog",
