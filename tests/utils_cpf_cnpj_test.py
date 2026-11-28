@@ -1,8 +1,7 @@
 """Testes para o módulo cpf_cnpj.py."""
 
 import pytest
-
-from incolume.py.utils import cpf_cnpj
+from incolume.py.utils.cpf import only_number, get_inscription, format_cpf
 
 
 class TestCpfCnpj:
@@ -23,7 +22,7 @@ class TestCpfCnpj:
     )
     def test_only_number(self, value, expected):
         """Testa a função only_number."""
-        assert cpf_cnpj.only_number(value) == expected
+        assert only_number(value) == expected
 
     @pytest.mark.parametrize(
         'value, expected',
@@ -41,7 +40,7 @@ class TestCpfCnpj:
     )
     def test_get_inscription(self, value, expected):
         """Testa a função get_inscription."""
-        assert cpf_cnpj.get_inscription(value) == expected
+        assert get_inscription(value) == expected
 
     @pytest.mark.parametrize(
         'value, expected',
@@ -58,4 +57,4 @@ class TestCpfCnpj:
     )
     def test_format_cpf(self, value, expected):
         """Testa a função format_cpf."""
-        assert cpf_cnpj.format_cpf(value) == expected
+        assert format_cpf(value) == expected
