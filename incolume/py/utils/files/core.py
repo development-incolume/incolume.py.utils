@@ -13,12 +13,22 @@ __author__ = '@britodfbr'
 
 @deprecated(
     version='1.6.0',
-    reason='Replaced for pathlib.Path.glob or pathlib.Path.rglob. WARNNING: will be removed 2.0.0',
+    reason=(
+        'Replaced for pathlib.Path.glob or pathlib.Path.rglob. '
+        'WARNNING: will be removed 2.0.0'
+    ),
 )
-def ll(path='.', ext=None, string=True, recursive=False):  # pragma: no cover
+def ll(  # pragma: no cover
+    path: str | Path = '.',
+    ext: str | None = None,
+    *,
+    string: bool = True,
+    recursive: bool = False,
+) -> list:
     """Recursive or single list of file on directory.
 
-    recursive=True return list recursive, string=True return list of string(path+file),
+    recursive=True return list recursive,
+    string=True return list of string(path+file),
     string=False return list of tuple(path, file)
 
     :param path: path on Operation System
@@ -31,45 +41,59 @@ def ll(path='.', ext=None, string=True, recursive=False):  # pragma: no cover
     if (not string and recursive) and not ext:
         return [
             (p, file)
-            for p, _, files in os.walk(os.path.abspath(path))
+            for p, _, files in os.walk(Path(path).resolve())
             for file in files
         ]
     if (not string and recursive) and ext:
         return [
             (p, file)
-            for p, _, files in os.walk(os.path.abspath(path))
+            for p, _, files in os.walk(Path(path).resolve())
             for file in files
             if file.lower().endswith(ext)
         ]
     if (string and recursive) and not ext:
         return [
-            os.path.join(p, file)
-            for p, _, files in os.walk(os.path.abspath(path))
+            str(Path(p) / file)
+            for p, _, files in os.walk(Path(path).resolve())
             for file in files
         ]
     if not string and not recursive:
         return [
-            (path, nome)
-            for nome in os.listdir(path)
-            if Path(os.path.join(path, nome)).is_file()
+            (path, nome.name)
+            for nome in Path(path).iterdir()
+            if nome.is_file()
         ]
     return [
-        os.path.join(path, nome)
-        for nome in os.listdir(path)
-        if Path(os.path.join(path, nome)).is_file()
+        str(Path(path) / nome.name)
+        for nome in Path(path).iterdir()
+        if nome.is_file()
     ]
 
 
-def preserve_file(file_orig):
-    """Get a passed file on parameter and preserve the original content this file.
+def preserve_file(file_orig: str | Path) -> None:
+    """Preserve original content of a file.
 
     :param file_orig: string with path file
     :return: True if sucess.
     """
-    raise NotImplementedError('Lançamento futuro..')
+    msg = 'Lançamento futuro..'
+    raise NotImplementedError(msg)
 
 
-def realfilename(filebase, ext=None, digits=2, separador=True) -> Path:
+def _raise_if_exists(path: str | Path) -> None:
+    """Raise when file already exists."""
+    if Path(path).is_file():
+        msg = 'Arquivo existente: '
+        raise OSError(msg, path)
+
+
+def realfilename(
+    filebase: str | Path,
+    ext: str | None = None,
+    digits: int = 2,
+    *,
+    separador: bool = True,
+) -> Path:
     """Return real file name for filebase.
 
     :param filebase:
@@ -82,15 +106,12 @@ def realfilename(filebase, ext=None, digits=2, separador=True) -> Path:
     sufix = {'default': 'txt', 0: 'txt', 1: None, 2: None}
 
     if len(filebase.split('.')) > 1:
-        prefix = os.path.abspath(os.path.dirname(filebase))
-        basename = os.path.basename(filebase)
-        # print('1: ', prefix, basename)
+        prefix = Path(Path(filebase).parent).resolve()
+        basename = Path(filebase).name
 
         filebase, sufix[1] = basename.split('.')
-        # print('2: ', filebase, sufix[1])
 
         filebase = f'{prefix}/{filebase}'
-        # print(filebase, sufix[1])
 
     if ext:
         sufix[2] = ''.join([i for i in ext if i.isalpha()])
@@ -100,27 +121,22 @@ def realfilename(filebase, ext=None, digits=2, separador=True) -> Path:
     else:
         ext = sufix['default']
 
-    dir_name = os.path.dirname(filebase)
-    # print(dir)
-    Path(os.path.abspath(dir_name)).mkdir(
+    dir_name = Path(filebase).parent
+    Path(Path(dir_name).resolve()).mkdir(
         mode=0o777, exist_ok=True, parents=True
     )
 
-    if separador:
-        sep = '_'
-    else:
-        sep = ''
+    sep = '_' if separador else ''
 
     while True:
+        if count <= 0:
+            filename = f'{filebase}.{ext}'
+        else:
+            filename = (
+                f'{{}}{{}}{{:0>{digits}}}.{{}}'  # pylint: disable=C0209
+            ).format(filebase, sep, count, ext)
         try:
-            if count <= 0:
-                filename = f'{filebase}.{ext}'
-            else:
-                filename = (
-                    '{}{}{:0>%s}.{}' % digits  # pylint: disable=C0209
-                ).format(filebase, sep, count, ext)
-            if Path(filename).is_file():
-                raise OSError('Arquivo existente: ', filename)
+            _raise_if_exists(filename)
             logging.debug('Nome sugerido: %s', filebase)
             return Path(filename)
         except OSError as e:
