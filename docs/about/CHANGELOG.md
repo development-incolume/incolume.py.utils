@@ -25,30 +25,39 @@ This file was automatically generated for [incolume.py.changelog](https://github
   - Em caso de vulnerabilidades.;
   - Em caso de vulnerabilidades.;
 
-## [Unreleased]	 &#8212; 	2025-09-06:
-### Deprecated
-  - Compatibilidade com Python 3.8;
-  - `changelog_header` marcado como obsoleto;
-  - `changelog_footer` marcado como     obsoleto;
-  - Utils.changelog;
-### Fixed
-  - Correção     na automação `make clean`;
-  - Correção na captura de data do `git commit`;
-  - Correção na captura de `git log` sem mensagem;
-### Removed
-  - Desativado compatibilidade com python 3.7;
-  - Desativado ambiente tox para Python 3.7;
-### Security
-  - Estudo de compatibilidade com Python 3.12;
+## [3.20]	 &#8212; 	2026-11-28:
 ### Added
-  - Ferramentas de lint: pylint, ruff, blue, isort;
-  - Recuperação total do projeto arquivado`incolumepy.utils`;
+  - Verificação de tipos com ty;
+  - Hooks Git via pre-commit com plugin incolume.py.githooks;
+  - Estrutura de worktrees para desenvolvimento;
+  - Atualização automática do changelog com incolume.py.changelog;
 ### Changed
-  - Migrado projeto `gitlab` para `github` atualização do namespace de `incolumepy.utils` para `incolume.py.utils`;
-  - Suite de documentação `sphinx` substituída para `MKDocs`;
-  - Recuperação do projeto `incolumepy.utils` como `incolume.py.utils`;
-  - Obsoleted: Python 3.8 descontinuado;
-  - Python 3.9 descontinuado;
+  - Configurações do projeto centralizadas e refinadas;
+  - Módulos reestruturados e nomenclatura padronizada;
+  - Suporte a versões antigas do Python descontinuado (3.7, 3.8, 3.9 e 3.10);
+  - Quality assurance com lint, tipagem e testes automatizados;
+### Fixed
+  - Divulgação de métodos públicos;
+  - Lint e formatação de código;
+### Removed
+  - Compatibilidade com versões obsoletas do Python (3.7, 3.8, 3.9 e 3.10);
+  - Ferramentas substituídas (blue, black e pylint);
+
+## [3.2.0]	 &#8212; 	2026-11-28:
+### Added
+  - Verificação de tipos com ty;
+  - Hooks Git via pre-commit com plugin incolume.py.githooks;
+  - Estrutura de worktrees para desenvolvimento;
+### Changed
+  - Configurações do projeto centralizadas e refinadas;
+  - Módulos reestruturados e nomenclatura padronizada;
+  - Suporte a versões antigas do Python descontinuado;
+  - Quality assurance com lint, tipagem e testes automatizados;
+### Fixed
+  - Divulgação de métodos públicos;
+  - Lint e formatação de código;
+### Removed
+  - Compatibilidade com versões obsoletas do Python;
 
 ## [3.1.0]	 &#8212; 	2026-03-16:
 ### Deprecated
@@ -517,5 +526,6 @@ This file was automatically generated for [incolume.py.changelog](https://github
 [3.0.0rc1]: https://github.com/development-incolume/incolume.py.utils/compare/3.0.0rc0...3.0.0rc1
 [3.0.0]: https://github.com/development-incolume/incolume.py.utils/compare/3.0.0rc1...3.0.0
 [3.1.0]: https://github.com/development-incolume/incolume.py.utils/compare/3.0.0...3.1.0
-[Unreleased]: https://github.com/development-incolume/incolume.py.utils/compare/3.1.0...Unreleased
-[WIP]: https://github.com/development-incolume/incolume.py.utils/compare/Unreleased...WIP
+[3.2.0]: https://github.com/development-incolume/incolume.py.utils/compare/3.1.0...3.2.0
+[3.20]: https://github.com/development-incolume/incolume.py.utils/compare/3.2.0...3.20
+[WIP]: https://github.com/development-incolume/incolume.py.utils/compare/3.20...WIP
