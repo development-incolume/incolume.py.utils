@@ -1,6 +1,6 @@
 [project]
 name = "incolume.py.utils"
-version = "3.2.0a6"
+version = "3.2.0a7"
 description = "package incolume.py.utils"
 readme = "README.md"
 keywords = ['python', 'utils', 'incolume']
@@ -78,7 +78,7 @@ pw = 'incolume.py.utils.cli:encode'
 
 [tool.poetry]
 name = "incolumepy.utils"
-version = "3.2.0a6"
+version = "3.2.0a7"
 description = "package incolume.py.utils"
 keywords = ['python', 'utils', 'incolume']
 authors = ["britodfbr <contato@incolume.com.br>"]
