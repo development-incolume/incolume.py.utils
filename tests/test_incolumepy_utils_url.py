@@ -1,3 +1,5 @@
+"""Tests for url utils."""
+
 import re
 
 import pytest
@@ -8,6 +10,8 @@ __author__ = '@britodfbr'  # pragma: no cover
 
 
 class TestUtilURL:
+    """Test url utils."""
+
     @pytest.mark.parametrize(
         ['entrance', 'expected'],
         [
@@ -18,14 +22,7 @@ class TestUtilURL:
             ('127.0.0.1', False),
             ('http://127.0.0.1', True),
             ('http://127.0.0.1:3141', True),
-            ('http://www.example.com', True),
-            ('example.com', False),
-            ('https://localhost', True),
-            ('https://localhost:8080', True),
-            ('127.0.0.1', False),
-            ('http://127.0.0.1', True),
             ('http://127.0.0.1:80', True),
-            ('http://127.0.0.1:3141', True),
             ('https://presidencia.gov.br/CCIVIL_03/', True),
             ('https://planalto.gov.br/CCIVIL_03/', True),
             ('https://www.planalto.gov.br/CCIVIL_03/', True),
@@ -34,9 +31,11 @@ class TestUtilURL:
                 True,
             ),
             (
-                'https://www2.camara.leg.br/legin/fed/declei/1940-1949'
-                '/decreto-lei-2848-7-dezembro-1940-412868-'
-                'publicacaooriginal-1-pe.html',
+                (
+                    'https://www2.camara.leg.br/legin/fed/declei/1940-1949'
+                    '/decreto-lei-2848-7-dezembro-1940-412868-'
+                    'publicacaooriginal-1-pe.html'
+                ),
                 True,
             ),
             (
@@ -51,7 +50,8 @@ class TestUtilURL:
             ('https://bb.b.br', True),
         ],
     )
-    def test_check_url(self, entrance, expected):
+    def test_check_url(self, entrance, expected) -> None:
+        """Test check url."""
         assert check_url(entrance) == expected
 
     @pytest.mark.parametrize(
@@ -121,7 +121,8 @@ class TestUtilURL:
             ),
         ],
     )
-    def test_identify_dom_url_return(self, entrance, expected):
+    def test_identify_dom_url_return(self, entrance, expected) -> None:
+        """Test identify dom url return."""
         assert identify_dom_url(**entrance) == expected
 
     @pytest.mark.parametrize(
@@ -164,8 +165,9 @@ class TestUtilURL:
             ),
         ],
     )
-    def test_identify_dom_url_verbose(self, entrance, expected, capfd):
+    def test_identify_dom_url_verbose(self, entrance, expected, capfd) -> None:
+        """Test identify dom url verbose."""
         assert identify_dom_url(**entrance) == expected
         out, err = capfd.readouterr()
-        assert err == ''
+        assert not err
         assert re.compile(r'.*url.*(?:lista_dominio|verboso).*').search(out)

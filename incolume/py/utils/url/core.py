@@ -5,6 +5,7 @@
 __author__ = '@britodfbr'  # pragma: no cover
 
 import re
+import sys
 
 
 def check_url(url: str) -> bool:
@@ -44,10 +45,11 @@ def check_url(url: str) -> bool:
 
 def identify_dom_url(
     url: str,
-    lista_dominio: list[str] = None,
+    lista_dominio: list[str] | None = None,
+    *,
     verboso: bool = False,
 ) -> str:
-    """Locate match standard on url by lista_dominio, ideal for use into pandas.
+    """Locate match standard on url by lista_dominio.
 
     :param url: referida url
     :param verboso: verbosity mode
@@ -76,7 +78,7 @@ def identify_dom_url(
     'google'
 
     >>> identify_dom_url('https://google.com', verboso=True)
-    args: (url: https://google.com, lista_dominio: ['planalto', 'camara', 'senado'])
+    args:url=https://google.com, lista_dominio=['planalto', 'camara', 'senado']
     ''
 
     >>> identify_dom_url('https://google.com', ['google'], True)
@@ -85,7 +87,7 @@ def identify_dom_url(
     """
     lista_dominio = lista_dominio or ['planalto', 'camara', 'senado']
     if verboso:
-        print(f'args: (url: {url}, lista_dominio: {lista_dominio})')
+        sys.stdout.write(f'args:url={url}, lista_dominio={lista_dominio}\n')
     for dominio in lista_dominio:
         if re.compile(dominio).search(url):
             return str(dominio)

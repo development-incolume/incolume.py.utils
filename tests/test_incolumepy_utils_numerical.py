@@ -22,5 +22,6 @@ from incolume.py.utils.numerical import milhar
         ({'s': f'{10**23}', 'sep': '-'}, '100-000-000-000-000-000-000-000'),
     ],
 )
-def test_milhar(entrance, expected):
+def test_milhar(entrance, expected) -> None:
+    """Test milhar."""
     assert milhar(**entrance) == expected
