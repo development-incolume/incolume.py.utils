@@ -11,7 +11,7 @@ estão cobertas pelos skills em `skills/` (incluindo `ordens-de-servico` e
 1. Li este arquivo por inteiro nesta sessão; se mudou, reli.
 2. Sei qual issue/AC atendo e qual teste o prova.
 3. Sei em qual branch e worktree estou; ambos derivam de `dev`.
-4. Identidade local do worktree: `Britodfbr <brito@incolume.com.br>` (`Author:`);
+4. Identidade local do worktree: `Brito <ricardo.brito@presidencia.gov.br>` (`Author:`);
    agente como `Co-authored-by`.
 5. Nenhuma dependência nova sem "aprovado" do usuário.
 
@@ -42,7 +42,7 @@ estão cobertas pelos skills em `skills/` (incluindo `ordens-de-servico` e
 
 ## Identidade e autoria
 
-- `Author:` `Britodfbr <brito@incolume.com.br>`.
+- `Author:` `Brito <ricardo.brito@presidencia.gov.br>`.
 - `Co-authored-by: OpenBot <335604065+openbotgit[bot]@users.noreply.github.com>`
   em todo commit de agente OpenBot. Detalhe:
   [`skills/montar-commit`](skills/montar-commit/SKILL.md).
