@@ -25,6 +25,38 @@ This file was automatically generated for [incolume.py.changelog](https://github
   - Em caso de vulnerabilidades.;
   - Em caso de vulnerabilidades.;
 
+## [Unreleased]	 &#8212; 	2025-09-06:
+### Deprecated
+  - Compatibilidade com Python 3.8;
+  - `changelog_header` marcado como obsoleto;
+  - `changelog_footer` marcado como     obsoleto;
+  - Utils.changelog;
+### Fixed
+  - Correção     na automação `make clean`;
+  - Correção na captura de data do `git commit`;
+  - Correção na captura de `git log` sem mensagem;
+### Removed
+  - Desativado compatibilidade com python 3.7;
+  - Desativado ambiente tox para Python 3.7;
+### Security
+  - Estudo de compatibilidade com Python 3.12;
+### Added
+  - Ferramentas de lint: pylint, ruff, blue, isort;
+  - Recuperação total do projeto arquivado`incolumepy.utils`;
+### Changed
+  - Migrado projeto `gitlab` para `github` atualização do namespace de `incolumepy.utils` para `incolume.py.utils`;
+  - Suite de documentação `sphinx` substituída para `MKDocs`;
+  - Recuperação do projeto `incolumepy.utils` como `incolume.py.utils`;
+  - Obsoleted: Python 3.8 descontinuado;
+  - Python 3.9 descontinuado;
+
+## [3.3.1]	 &#8212; 	2026-11-30:
+### Changed
+  - Documentar fluxo de release no AGENTS.md;
+  - Refazer entrada do changelog 3.3.0 conforme keepachangelog;
+  - Renomear tag v3.3.0 para 3.3.0;
+  - Registrar ordem merge->bump e rodape dos trailers em AGENTS e skill montar-commit.;
+
 ## [3.3.0]	 &#8212; 	2026-11-30:
 ### Added
   - Skills incolume adicionadas ao projeto (ordens de serviço e segurança);
@@ -532,4 +564,6 @@ This file was automatically generated for [incolume.py.changelog](https://github
 [3.2.1]: https://github.com/development-incolume/incolume.py.utils/compare/3.2.0...3.2.1
 [3.2.2]: https://github.com/development-incolume/incolume.py.utils/compare/3.2.1...3.2.2
 [3.3.0]: https://github.com/development-incolume/incolume.py.utils/compare/3.2.2...3.3.0
-[WIP]: https://github.com/development-incolume/incolume.py.utils/compare/3.3.0...WIP
+[3.3.1]: https://github.com/development-incolume/incolume.py.utils/compare/3.3.0...3.3.1
+[Unreleased]: https://github.com/development-incolume/incolume.py.utils/compare/3.3.1...Unreleased
+[WIP]: https://github.com/development-incolume/incolume.py.utils/compare/Unreleased...WIP
