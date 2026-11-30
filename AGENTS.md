@@ -69,6 +69,14 @@ estão em `C:/Users/ricardobn/projetos/aia/AGENTS.md` e não são duplicadas aqu
 - Conventional Commits 1.0.0, um AC por commit atômico.
 - `Closes #<id>` obrigatório no commit que conclui a issue.
 
-## Segurança
+## Skills
 
-- Nenhum segredo no código, log ou commit.
+- Skills reutilizáveis estão em `skills/` (um diretório por skill, com `SKILL.md`).
+- Consulte o skill aplicável antes de executar a tarefa correspondente.
+
+## Subdemandas e versionamento
+
+- Uma tarefa = uma issue. Subdemandas viram sub-issues, nunca se agrupam em uma
+  issue só.
+- Cada tarefa concluída aplica versionamento (`uv version --bump alpha`) e o
+  commit de versão fica em `dev`.
