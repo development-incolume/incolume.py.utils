@@ -31,6 +31,9 @@ QA verde (skill `qa-canonica`). Issue existente (skill `abrir-e-fechar-issue`).
    
    Ref #<issue>
    Closes #<issue>
+
+   Co-authored-by: <nome do agente> <dev@incolume.com.br>
+   Co-authored-by: OpenBot <335604065+openbotgit[bot]@users.noreply.github.com>
    ```
 
 2. Descrição minúscula, imperativa, sem ponto final.
@@ -39,6 +42,7 @@ QA verde (skill `qa-canonica`). Issue existente (skill `abrir-e-fechar-issue`).
 5. resetado no worktree.
 6. Coautor = agente executor e respectivo email na ausência: `<dev@incolume.com.br>`.
 7. Se agente OpenBot: adicionar `Co-authored-by: OpenBot <335604065+openbotgit[bot]@users.noreply.github.com>`.
+8. Todos os `Co-authored-by` ficam no **rodapé** do commit: após uma linha em branco, no final da mensagem, um por linha. Nunca colados ao corpo.
 8. Um critério de aceite por commit atômico. Não misturar assuntos.
 
 ## Saída

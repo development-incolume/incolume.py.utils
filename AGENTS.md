@@ -99,7 +99,7 @@ Fluxo de fechamento de release (fim de escopo):
 ## Subdemandas e versionamento
 
 - Uma tarefa = uma issue; subdemandas viram sub-issues.
-- Cada tarefa concluída aplica versionamento (`uv version --bump alpha`).
+- Cada tarefa concluída aplica versionamento (`uv version --bump alpha`), **depois** do merge em `dev`: ordem é merge → bump, um bump por merge. Nunca acumular merges sem bump.
 
 ## Skills
 
