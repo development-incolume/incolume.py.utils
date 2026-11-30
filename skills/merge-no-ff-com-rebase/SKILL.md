@@ -40,4 +40,4 @@ Commit de merge explícito na branch de integração + worktree removido.
 
 - Não faz squash.
 - Não mergeia branch desatualizada.
-- Não é executada por quem implementou. O merge é do Dr. Nefário OpenBot.
+- Não é executada por quem implementou. O merge é do COO/CTO.

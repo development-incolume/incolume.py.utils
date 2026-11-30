@@ -20,7 +20,7 @@ Branch de destino.
 
 1. Destino `main`/`master`: abrir **PR** com testes verdes e revisão aprovada.
 2. Destino = branch de integração: fazer **merge local**, testes verdes, QA aplicado. Nunca abrir PR para branch de integração.
-3. Verificar que quem implementou não mergeia o próprio trabalho. O merge é do Dr. Nefário OpenBot (integrador), que não implementa.
+3. Verificar que quem implementou não mergeia o próprio trabalho. O merge é do COO/CTO (integrador), que não implementa.
 
 ## Saída
 
