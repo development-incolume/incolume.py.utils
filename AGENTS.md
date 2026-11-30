@@ -3,9 +3,8 @@
 Regras para qualquer agente, pessoa ou IDE que trabalhe neste repositório.
 Valem sobre preferências locais. Produto e arquitetura estão em
 [`docs/analysis_artifacts/`](docs/analysis_artifacts/). Regras comuns ao perfil
-estão em `C:/Users/ricardobn/projetos/aia/AGENTS.md` e não são duplicadas aqui.
-Procedimentos operacionais estão em [`skills/`](skills/); consulte o skill
-aplicável antes de executar.
+estão cobertas pelos skills em `skills/` (incluindo `ordens-de-servico` e
+`seguranca`); procedimentos operacionais estão em [`skills/`](skills/).
 
 ## Antes de qualquer ação
 
