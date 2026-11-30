@@ -25,7 +25,7 @@ This file was automatically generated for [incolume.py.changelog](https://github
   - Em caso de vulnerabilidades.;
   - Em caso de vulnerabilidades.;
 
-## [v3.3.0]	 &#8212; 	2026-11-30:
+## [3.3.0]	 &#8212; 	2026-11-30:
 ### Added
   - Skills incolume adicionadas ao projeto (ordens de serviço e segurança);
   - AGENTS.md adicionado ao repositório;
@@ -531,6 +531,5 @@ This file was automatically generated for [incolume.py.changelog](https://github
 [3.2.0]: https://github.com/development-incolume/incolume.py.utils/compare/3.1.0...3.2.0
 [3.2.1]: https://github.com/development-incolume/incolume.py.utils/compare/3.2.0...3.2.1
 [3.2.2]: https://github.com/development-incolume/incolume.py.utils/compare/3.2.1...3.2.2
-[v3.3.0]: https://github.com/development-incolume/incolume.py.utils/compare/3.2.2...v3.3.0
-
-[WIP]: https://github.com/development-incolume/incolume.py.utils/compare/v3.3.0...WIP
+[3.3.0]: https://github.com/development-incolume/incolume.py.utils/compare/3.2.2...3.3.0
+[WIP]: https://github.com/development-incolume/incolume.py.utils/compare/3.3.0...WIP
