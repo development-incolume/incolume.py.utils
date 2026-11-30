@@ -88,26 +88,8 @@ aplicável antes de executar.
 ## Skills
 
 - Skills reutilizáveis estão em `skills/` (um diretório por skill, com `SKILL.md`).
-- Consulte o skill aplicável antes de executar a tarefa correspondente.
-
-## Mapeamento regra → skill
-
-| Regra | Skill |
-|---|---|
-| Ler AGENTS.md antes de agir | `skills/ler-agents-repo` |
-| Issue e rastreabilidade | `skills/abrir-e-fechar-issue` |
-| Branch e worktree | `skills/criar-worktree-issue` |
-| Aprovar dependência | `skills/aprovar-dependencia` |
-| TDD | `skills/tdd-ciclo` |
-| QA canônica | `skills/qa-canonica` |
-| Commit | `skills/montar-commit` |
-| Merge --no-ff com rebase | `skills/merge-no-ff-com-rebase` |
-| PR vs merge local | `skills/fluxo-pr-vs-merge-local` |
-| Versionamento | `skills/versionamento-uv` |
-| Changelog | `skills/gerar-changelog` |
-| Entrevistar antes de SPEC | `skills/entrevistar-antes-de-spec` |
-| Relatar estado | `skills/relatar-estado` |
-| Redigir resposta | `skills/redigir-resposta` |
+- São descobertas e aplicadas automaticamente; não é necessário recriar o AGENTS.md
+  ao adicionar ou atualizar skills. Consulte o skill aplicável antes de executar.
 
 ## Segurança
 
