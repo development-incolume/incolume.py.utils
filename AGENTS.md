@@ -47,7 +47,8 @@ estão cobertas pelos skills em `skills/` (incluindo `ordens-de-servico` e
 - `Co-authored-by: <nome do agente> <dev@incolume.com.br>` com o agente que
   executou.
 - `Co-authored-by: OpenBot <335604065+openbotgit[bot]@users.noreply.github.com>`
-  em todo commit de agente OpenBot. Detalhe:
+  em todo commit de agente OpenBot, somente quando o OpenBot for identificado
+  como executor. Detalhe:
   [`skills/montar-commit`](skills/montar-commit/SKILL.md).
 
 ## Git e entrega
