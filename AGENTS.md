@@ -11,8 +11,8 @@ estão cobertas pelos skills em `skills/` (incluindo `ordens-de-servico` e
 1. Li este arquivo por inteiro nesta sessão; se mudou, reli.
 2. Sei qual issue/AC atendo e qual teste o prova.
 3. Sei em qual branch e worktree estou; ambos derivam de `dev`.
-4. Identidade local do worktree: `Brito <ricardo.brito@presidencia.gov.br>` (`Author:`);
-   agente como `Co-authored-by`.
+4. Identidade local do worktree: o autor global do git (`git config --global
+   user.name` / `user.email`), configurado localmente; agente como `Co-authored-by`.
 5. Nenhuma dependência nova sem "aprovado" do usuário.
 
 ## Escopo
@@ -42,7 +42,8 @@ estão cobertas pelos skills em `skills/` (incluindo `ordens-de-servico` e
 
 ## Identidade e autoria
 
-- `Author:` `Brito <ricardo.brito@presidencia.gov.br>`.
+- `Author:` o autor global do git (`git config --global user.name` /
+  `git config --global user.email`), configurado localmente no worktree.
 - `Co-authored-by: OpenBot <335604065+openbotgit[bot]@users.noreply.github.com>`
   em todo commit de agente OpenBot. Detalhe:
   [`skills/montar-commit`](skills/montar-commit/SKILL.md).
