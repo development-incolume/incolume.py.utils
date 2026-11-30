@@ -25,6 +25,20 @@ This file was automatically generated for [incolume.py.changelog](https://github
   - Em caso de vulnerabilidades.;
   - Em caso de vulnerabilidades.;
 
+## [3.3.0]	 &#8212; 	2026-11-30:
+### Added
+  - Skills incolume adicionadas ao projeto (ordens de serviço e segurança);
+  - AGENTS.md adicionado ao repositório;
+### Changed
+  - Identidade local do worktree tornada genérica (autor global do git);
+  - Descoberta de skills tornada automática;
+  - Regras do AGENTS mapeadas para skills;
+  - Co-autor OpenBot condicionado à identificação do agente executor;
+
+## [3.2.2]	 &#8212; 	2026-11-28:
+### Changed
+  - Atualizado url do projeto para execução CI/CD;
+
 ## [3.2.1]	 &#8212; 	2026-11-28:
 ### Changed
   - Workflow dispatch configurado para CI/CD;
@@ -516,4 +530,6 @@ This file was automatically generated for [incolume.py.changelog](https://github
 [3.1.0]: https://github.com/development-incolume/incolume.py.utils/compare/3.0.0...3.1.0
 [3.2.0]: https://github.com/development-incolume/incolume.py.utils/compare/3.1.0...3.2.0
 [3.2.1]: https://github.com/development-incolume/incolume.py.utils/compare/3.2.0...3.2.1
-[WIP]: https://github.com/development-incolume/incolume.py.utils/compare/3.2.1...WIP
+[3.2.2]: https://github.com/development-incolume/incolume.py.utils/compare/3.2.1...3.2.2
+[3.3.0]: https://github.com/development-incolume/incolume.py.utils/compare/3.2.2...3.3.0
+[WIP]: https://github.com/development-incolume/incolume.py.utils/compare/3.3.0...WIP
