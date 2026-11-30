@@ -71,6 +71,19 @@ estão cobertas pelos skills em `skills/` (incluindo `ordens-de-servico` e
 - CHANGELOG gerado por `incolume.py.changelog`, nunca à mão. Detalhe:
   [`skills/gerar-changelog`](skills/gerar-changelog/SKILL.md).
 
+## Release
+
+Fluxo de fechamento de release (fim de escopo):
+
+1. Criar a entrada em git tag `<release>` no formato Semantic Versioning, com
+   etiqueta seguindo o padrão https://keepachangelog.com/ e resumo das issues
+   de forma não técnica.
+2. Utilizar o `gcl` para gerar o `CHANGELOG.md`.
+3. Atualizar o `version.txt` e realizar o build em `dev`.
+4. `git merge --no-ff tag/dev`.
+5. Fixar a tag em `tags`.
+6. `git merge --no-ff` com `main`.
+
 ## Commits
 
 - Conventional Commits 1.0.0, um AC por commit atômico. Detalhe:
