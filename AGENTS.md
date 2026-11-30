@@ -44,6 +44,8 @@ estão cobertas pelos skills em `skills/` (incluindo `ordens-de-servico` e
 
 - `Author:` o autor global do git (`git config --global user.name` /
   `git config --global user.email`), configurado localmente no worktree.
+- `Co-authored-by: <nome do agente> <dev@incolume.com.br>` com o agente que
+  executou.
 - `Co-authored-by: OpenBot <335604065+openbotgit[bot]@users.noreply.github.com>`
   em todo commit de agente OpenBot. Detalhe:
   [`skills/montar-commit`](skills/montar-commit/SKILL.md).
