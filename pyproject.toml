@@ -116,7 +116,7 @@ exclude = [
 [tool.poetry.group.qa.dependencies]
 
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.12"
 namespace_packages = true
 explicit_package_bases = true
 ignore_missing_imports = true
