@@ -1,0 +1,22 @@
+site_name: Incolume Python Utils
+site_description: Utilidades Python da Incolume
+theme:
+  name: material
+  language: pt-BR
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [.]
+nav:
+  - Início: index.md
+  - API: api.md
+  - Exemplos: examples.md
+  - Contribuidores: contributors.md
+  - Histórico: history.md
+  - Changelog: about/CHANGELOG.md
+markdown_extensions:
+  - admonition
+  - pymdownx.highlight
+  - pymdownx.superfences
