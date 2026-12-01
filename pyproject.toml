@@ -28,6 +28,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://github.com/development-incolume/incolume.py.utils"
+Documentation = "https://development-incolume.github.io/incolume.py.utils/"
 Repository = "https://github.com/development-incolume/incolume.py.utils"
 Tracker = "https://github.com/development-incolume/incolume.py.utils/issues"
 
