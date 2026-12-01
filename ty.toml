@@ -4,7 +4,7 @@
 
 [environment]
 # mypy: python_version = 3.11
-python-version = "3.11"
+python-version = "3.12"
 # mypy: mypy_path = incolume/
 extra-paths = ["incolume"]
 
