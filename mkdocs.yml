@@ -13,6 +13,7 @@ nav:
   - Início: index.md
   - API: api.md
   - Exemplos: examples.md
+  - Proveniência: provenance.md
   - Contribuidores: contributors.md
   - Histórico: history.md
   - Changelog: about/CHANGELOG.md
