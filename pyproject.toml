@@ -1,6 +1,6 @@
 [project]
-name = "incolume.py.utils"
-version = "3.4.0a11"
+name = "incolumepy.utils"
+version = "3.4.0"
 description = "package incolume.py.utils"
 readme = "README.md"
 keywords = ['python', 'utils', 'incolume']
@@ -71,50 +71,14 @@ cli = [
 ]
 all = ["notebook", "rich", "click", "ipykernel", "jupyter", "notebook"]
 
-[tool.poetry.urls]
-'Documentation' = ''
-'Source' = 'https://github.com/development-incolume/incolume.py.utils'
-'Git' = 'https://github.com/development-incolume/incolume.py.utils.git'
-'Tracker' = 'https://github.com/development-incolume/incolume.py.utils/issues'
-'Oficial' = 'https://pypi.org/project/incolume.py.utils/'
-
 [project.scripts]
 incolumepy-utils = 'incolume.py.utils.main:run'
 pw = 'incolume.py.utils.cli:encode'
 
 [tool.poetry]
-name = "incolumepy.utils"
-version = "3.2.0a10"
-description = "package incolume.py.utils"
-keywords = ['python', 'utils', 'incolume']
-authors = ["britodfbr <contato@incolume.com.br>"]
-homepage = "https://pypi.org/project/incolumepy.utils"
-repository = 'https://gitlab.com/development-incolume/incolumepy.utils'
 packages = [
-  {include = "incolume", from=""},
+  {include = "incolume", from = ""},
 ]
-include = [
-  'README.md',
-  "CHANGELOG.md",
-  "docs/CHANGES.rst",
-  'docs/HISTORY.rst',
-  'docs/EXAMPLES.rst',
-  'docs/CONTRIBUTORS.rst',
-  'pyproject.toml',
-]
-exclude = [
-  "examples/",
-  "ez_setup",
-  "incolumepy/utils/tmp",
-  "my_package/excluded.py",
-  "tests/",
-]
-
-[tool.poetry.group.dev.dependencies]
-
-[tool.poetry.group.docs.dependencies]
-
-[tool.poetry.group.qa.dependencies]
 
 [tool.mypy]
 python_version = "3.12"
@@ -126,7 +90,7 @@ warn_redundant_casts = true
 strict_equality = true
 
 [build-system]
-requires = ["poetry-core>=1.0.0"]
+requires = ["poetry-core>=2.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.taskipy.variables]
