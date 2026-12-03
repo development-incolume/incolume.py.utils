@@ -16,4 +16,4 @@ with suppress(FileNotFoundError), confproject.open('rb') as f:
     versionfile.write_text(f'{tomli.load(f)["project"]["version"]}\n')
 
 __version__ = versionfile.read_text().strip()
-__title__ = 'incolume.py.utils'
+__title__ = 'incolumepy.utils'
