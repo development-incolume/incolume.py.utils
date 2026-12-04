@@ -1,0 +1,880 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Utilidades Python da Incolume">
+      
+      
+      
+      
+        <link rel="prev" href="../examples/">
+      
+      
+        <link rel="next" href="../contributors/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Proveniência - Incolume Python Utils</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#proveniencia-provenance" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href=".." title="Incolume Python Utils" class="md-header__button md-logo" aria-label="Incolume Python Utils" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Incolume Python Utils
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Proveniência
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Incolume Python Utils" class="md-nav__button md-logo" aria-label="Incolume Python Utils" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Incolume Python Utils
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exemplos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proveniência
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proveniência
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#o-que-a-attestation-garante" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O que a attestation garante
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trusted-publisher" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trusted Publisher
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#como-o-release-publica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Como o release publica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verificar-uma-attestation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verificar uma attestation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Verificar uma attestation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#integrity-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integrity API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verificacao-criptografica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verificação criptográfica
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#avisos-do-pypi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avisos do PyPI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitacoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitações
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referências
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribuidores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Histórico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/CHANGELOG/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#o-que-a-attestation-garante" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O que a attestation garante
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trusted-publisher" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trusted Publisher
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#como-o-release-publica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Como o release publica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verificar-uma-attestation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verificar uma attestation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Verificar uma attestation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#integrity-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integrity API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verificacao-criptografica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verificação criptográfica
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#avisos-do-pypi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avisos do PyPI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitacoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitações
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referências
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="proveniencia-provenance">Proveniência (provenance)</h1>
+<p><strong>Proveniência</strong> descreve de onde um arquivo de release veio. No PyPI ela é
+publicada como <strong>attestations</strong>: registros assinados e verificáveis sobre como,
+quando e onde o pacote foi construído ou publicado. Cada attestation também é
+registrada em um log de transparência público e imutável.</p>
+<p>Este projeto publica com <strong>Trusted Publishing</strong> (OIDC do GitHub Actions) e gera
+a <strong>publish attestation</strong> automaticamente no upload.</p>
+<h2 id="o-que-a-attestation-garante">O que a attestation garante</h2>
+<ul>
+<li>Qual repositório e commit de origem foram usados.</li>
+<li>Qual plataforma (GitHub Actions) e qual workflow publicaram.</li>
+<li>Que a identidade usada no upload corresponde ao Trusted Publisher configurado
+  no PyPI.</li>
+</ul>
+<p>Ela <strong>não</strong> garante que o código é seguro nem que o ambiente de build é
+confiável; prova apenas a origem do arquivo.</p>
+<h2 id="trusted-publisher">Trusted Publisher</h2>
+<p>Configuração feita uma vez em <strong>PyPI → projeto → Publishing → Add a new
+publisher → GitHub</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Owner</td>
+<td><code>development-incolume</code></td>
+</tr>
+<tr>
+<td>Repository</td>
+<td><code>incolume.py.utils</code></td>
+</tr>
+<tr>
+<td>Workflow</td>
+<td><code>release.yml</code></td>
+</tr>
+<tr>
+<td>Environment</td>
+<td><code>pypi</code></td>
+</tr>
+</tbody>
+</table>
+<p>O workflow precisa solicitar OIDC com <code>permissions.id-token: write</code>. O upload
+não usa usuário, senha nem <code>PYPI_API_TOKEN</code>.</p>
+<blockquote>
+<p>Trusted Publishing <strong>não funciona dentro de reusable workflow</strong>
+(<code>workflow_call</code>): o publisher é identificado pelo arquivo que pede o OIDC.
+Por isso a publicação fica em um único workflow não reutilizável,
+<code>.github/workflows/release.yml</code>.</p>
+</blockquote>
+<h2 id="como-o-release-publica">Como o release publica</h2>
+<p><code>.github/workflows/release.yml</code> roda em dois casos:</p>
+<ul>
+<li><strong>Tag</strong> no formato <code>[0-9]*</code> (ex.: <code>3.4.1</code>).</li>
+<li><strong>Manual</strong> (<code>workflow_dispatch</code>), exigindo o input <code>tag</code>.</li>
+</ul>
+<p>O job usa o environment <code>pypi</code>, faz checkout da tag, constrói sdist e wheel,
+publica o GitHub Release e envia os arquivos ao PyPI com
+<code>pypa/gh-action-pypi-publish</code>. A publish attestation é gerada por padrão.</p>
+<p>Após a primeira publicação via OIDC, o secret <code>PYPI_API_TOKEN</code> pode ser
+removido do repositório.</p>
+<h2 id="verificar-uma-attestation">Verificar uma attestation</h2>
+<h3 id="integrity-api">Integrity API</h3>
+<p>A <a href="https://docs.pypi.org/api/integrity/">Integrity API</a> expõe o objeto de
+provenance de cada arquivo:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">PROJECT</span><span class="o">=</span>incolumepy.utils
+<span class="nv">VERSION</span><span class="o">=</span>&lt;versao&gt;
+<span class="nv">FILE</span><span class="o">=</span>incolumepy_utils-<span class="si">${</span><span class="nv">VERSION</span><span class="si">}</span>.tar.gz<span class="w">   </span><span class="c1"># ajuste conforme o arquivo no PyPI</span>
+
+curl<span class="w"> </span>-s<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Accept: application/vnd.pypi.integrity.v1+json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"https://pypi.org/integrity/</span><span class="si">${</span><span class="nv">PROJECT</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">VERSION</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">FILE</span><span class="si">}</span><span class="s2">/provenance"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>.
+</code></pre></div>
+<ul>
+<li><code>200</code>: provenance disponível.</li>
+<li><code>404</code>: o arquivo não tem attestation.</li>
+<li><code>403</code> / <code>406</code>: acesso temporariamente desabilitado ou <code>Accept</code> inválido.</li>
+</ul>
+<p>O JSON traz <code>attestation_bundles</code> com as attestations e o <code>publisher</code>
+(owner, repositório, workflow e environment).</p>
+<h3 id="verificacao-criptografica">Verificação criptográfica</h3>
+<p>A CLI <a href="https://pypi.org/project/pypi-attestations/"><code>pypi-attestations</code></a> baixa o
+arquivo e o provenance, confere o publisher esperado e valida a assinatura:</p>
+<div class="highlight"><pre><span></span><code>pypi-attestations<span class="w"> </span>verify<span class="w"> </span>pypi<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--repository<span class="w"> </span>https://github.com/development-incolume/incolume.py.utils<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>&lt;url-do-arquivo-no-pypi&gt;
+</code></pre></div>
+<p>A URL direta do arquivo aparece na página do release em <strong>Download files</strong>.</p>
+<h2 id="avisos-do-pypi">Avisos do PyPI</h2>
+<table>
+<thead>
+<tr>
+<th>Aviso</th>
+<th>Significado</th>
+<th>O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Incomplete provenance</td>
+<td>Parte dos arquivos do release sem attestation</td>
+<td>Conferir se todos passaram pelo workflow</td>
+</tr>
+<tr>
+<td>Inconsistent provenance</td>
+<td>Arquivos do mesmo release com origens diferentes</td>
+<td>Confirmar que todas as origens são controladas pelo projeto</td>
+</tr>
+<tr>
+<td>Change of provenance</td>
+<td>Origem/pipeline diferente do release anterior (janela de 14 dias)</td>
+<td>Confirmar migração intencional</td>
+</tr>
+<tr>
+<td>Loss of provenance</td>
+<td>O projeto deixou de gerar attestation</td>
+<td>Revisar configuração do publisher</td>
+</tr>
+</tbody>
+</table>
+<h2 id="limitacoes">Limitações</h2>
+<ul>
+<li>Attestation prova origem, não segurança do código.</li>
+<li>Confiar na attestation implica confiar na organização que a emitiu.</li>
+<li>Este projeto usa apenas <strong>publish attestation</strong>; <strong>SLSA build provenance</strong>
+  não está configurada.</li>
+<li>A verificação ainda não é nativa em <code>pip</code>/<code>uv</code>; use a Integrity API ou
+  <code>pypi-attestations</code>.</li>
+</ul>
+<h2 id="referencias">Referências</h2>
+<ul>
+<li><a href="https://docs.pypi.org/using-pypi/package-security/provenance/">Checking Provenance — PyPI</a></li>
+<li><a href="https://docs.pypi.org/trusted-publishers/using-a-publisher/">Publishing with a Trusted Publisher</a></li>
+<li><a href="https://docs.pypi.org/attestations/producing-attestations/">Producing attestations</a></li>
+<li><a href="https://docs.pypi.org/attestations/consuming-attestations/">Consuming attestations</a></li>
+<li><a href="https://docs.pypi.org/api/integrity/">Integrity API</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

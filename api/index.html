@@ -1,0 +1,2555 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Utilidades Python da Incolume">
+      
+      
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../examples/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>API - Incolume Python Utils</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#api" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href=".." title="Incolume Python Utils" class="md-header__button md-logo" aria-label="Incolume Python Utils" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Incolume Python Utils
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              API
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Incolume Python Utils" class="md-nav__button md-logo" aria-label="Incolume Python Utils" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Incolume Python Utils
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#modulos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Módulos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        utils
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.decorators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        decorators
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.decorators.nonexequi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nonexequi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.decorators.time_it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        time_it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.files.preserve_file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        preserve_file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.files.realfilename" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        realfilename
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.numerical" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        numerical
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.numerical.milhar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        milhar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        url
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.url.check_url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        check_url
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.url.identify_dom_url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        identify_dom_url
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.cpf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cpf
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.cpf.format_cpf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        format_cpf
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.cpf.get_inscription" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_inscription
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.cpf.only_number" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        only_number
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.tools.key_versions_2_sort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        key_versions_2_sort
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.tools.logger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        logger
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.tools.namespace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        namespace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.tools.read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.tools.update_changelog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        update_changelog
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cli
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exemplos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../provenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proveniência
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribuidores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Histórico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/CHANGELOG/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#modulos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Módulos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        utils
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.decorators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        decorators
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.decorators.nonexequi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nonexequi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.decorators.time_it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        time_it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.files.preserve_file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        preserve_file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.files.realfilename" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        realfilename
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.numerical" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        numerical
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.numerical.milhar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        milhar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        url
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.url.check_url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        check_url
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.url.identify_dom_url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        identify_dom_url
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.cpf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cpf
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.cpf.format_cpf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        format_cpf
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.cpf.get_inscription" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_inscription
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.cpf.only_number" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        only_number
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.tools.key_versions_2_sort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        key_versions_2_sort
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.tools.logger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        logger
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.tools.namespace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        namespace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.tools.read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.tools.update_changelog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        update_changelog
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incolume.py.utils.cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cli
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="api">API</h1>
+<h2 id="modulos">Módulos</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="incolume.py.utils"></a>
+    <div class="doc doc-contents first">
+
+        <p>incolumepy.utils module.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="incolume.py.utils.decorators"></a>
+    <div class="doc doc-contents first">
+
+        <p>decorators package.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="incolume.py.utils.decorators.nonexequi" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">nonexequi</span><span class="p">(</span><span class="n">a_func</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Decorate when apply over def.</p>
+<p>the def dont work, but return a message informing that skip.</p>
+<p>:param a_func: any function
+:return: str = "Skip: a_function_name"</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>incolume/py/utils/decorators/core.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">nonexequi</span><span class="p">(</span><span class="n">a_func</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Decorate when apply over def.</span>
+
+<span class="sd">    the def dont work, but return a message informing that skip.</span>
+
+<span class="sd">    :param a_func: any function</span>
+<span class="sd">    :return: str = "Skip: a_function_name"</span>
+<span class="sd">    """</span>
+
+    <span class="nd">@wraps</span><span class="p">(</span><span class="n">a_func</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">wrap_the_function</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+            <span class="s1">'</span><span class="si">%s</span><span class="s1">(</span><span class="si">%s</span><span class="s1">, </span><span class="si">%s</span><span class="s1">).'</span><span class="p">,</span>
+            <span class="nb">getattr</span><span class="p">(</span><span class="n">a_func</span><span class="p">,</span> <span class="s1">'__name__'</span><span class="p">,</span> <span class="s1">'&lt;callable&gt;'</span><span class="p">),</span>
+            <span class="n">args</span><span class="p">,</span>
+            <span class="n">kwargs</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s1">'Skiped: </span><span class="si">{</span><span class="nb">getattr</span><span class="p">(</span><span class="n">a_func</span><span class="p">,</span><span class="w"> </span><span class="s2">"__name__"</span><span class="p">,</span><span class="w"> </span><span class="s2">"&lt;callable&gt;"</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span>
+
+    <span class="k">return</span> <span class="n">wrap_the_function</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="incolume.py.utils.decorators.time_it" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">time_it</span><span class="p">(</span><span class="n">func</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Retorne a string with execution time.</p>
+<p>:param func: instance of Function
+:return: string in miliseconds</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>incolume/py/utils/decorators/core.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">time_it</span><span class="p">(</span><span class="n">func</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Retorne a string with execution time.</span>
+
+<span class="sd">    :param func: instance of Function</span>
+<span class="sd">    :return: string in miliseconds</span>
+<span class="sd">    """</span>
+
+    <span class="nd">@wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="n">end</span> <span class="o">=</span> <span class="n">time</span><span class="p">()</span>
+        <span class="n">func_name</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="s1">'__name__'</span><span class="p">,</span> <span class="s1">'&lt;callable&gt;'</span><span class="p">)</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">func_name</span><span class="si">}</span><span class="s1">: </span><span class="si">{</span><span class="mi">1000</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">end</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="p">)</span><span class="si">:</span><span class="s1">3.5f</span><span class="si">}</span><span class="s1"> ms</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">result</span>
+
+    <span class="k">return</span> <span class="n">wrapper</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="incolume.py.utils.files"></a>
+    <div class="doc doc-contents first">
+
+        <p>files package.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="incolume.py.utils.files.preserve_file" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">preserve_file</span><span class="p">(</span><span class="n">file_orig</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Preserve original content of a file.</p>
+<p>:param file_orig: string with path file
+:return: True if sucess.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>incolume/py/utils/files/core.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">74</span>
+<span class="normal">75</span>
+<span class="normal">76</span>
+<span class="normal">77</span>
+<span class="normal">78</span>
+<span class="normal">79</span>
+<span class="normal">80</span>
+<span class="normal">81</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">preserve_file</span><span class="p">(</span><span class="n">file_orig</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Preserve original content of a file.</span>
+
+<span class="sd">    :param file_orig: string with path file</span>
+<span class="sd">    :return: True if sucess.</span>
+<span class="sd">    """</span>
+    <span class="n">msg</span> <span class="o">=</span> <span class="s1">'Lançamento futuro..'</span>
+    <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="incolume.py.utils.files.realfilename" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">realfilename</span><span class="p">(</span><span class="n">filebase</span><span class="p">,</span> <span class="n">ext</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">separador</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return real file name for filebase.</p>
+<p>:param filebase:
+:param ext:
+:param digits:
+:param separador:
+:return:</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>incolume/py/utils/files/core.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">realfilename</span><span class="p">(</span>
+    <span class="n">filebase</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">ext</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">digits</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">separador</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return real file name for filebase.</span>
+
+<span class="sd">    :param filebase:</span>
+<span class="sd">    :param ext:</span>
+<span class="sd">    :param digits:</span>
+<span class="sd">    :param separador:</span>
+<span class="sd">    :return:</span>
+<span class="sd">    """</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">sufix</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'default'</span><span class="p">:</span> <span class="s1">'txt'</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span> <span class="s1">'txt'</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="kc">None</span><span class="p">}</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">filebase</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">prefix</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">filebase</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+        <span class="n">basename</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filebase</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>
+
+        <span class="n">filebase</span><span class="p">,</span> <span class="n">sufix</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">basename</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)</span>
+
+        <span class="n">filebase</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s1">/</span><span class="si">{</span><span class="n">filebase</span><span class="si">}</span><span class="s1">'</span>
+
+    <span class="k">if</span> <span class="n">ext</span><span class="p">:</span>
+        <span class="n">sufix</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">ext</span> <span class="k">if</span> <span class="n">i</span><span class="o">.</span><span class="n">isalpha</span><span class="p">()])</span>
+        <span class="n">ext</span> <span class="o">=</span> <span class="n">sufix</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+    <span class="k">elif</span> <span class="n">sufix</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+        <span class="n">ext</span> <span class="o">=</span> <span class="n">sufix</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">ext</span> <span class="o">=</span> <span class="n">sufix</span><span class="p">[</span><span class="s1">'default'</span><span class="p">]</span>
+
+    <span class="n">dir_name</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filebase</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span>
+    <span class="n">Path</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">dir_name</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span>
+        <span class="n">mode</span><span class="o">=</span><span class="mo">0o777</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">parents</span><span class="o">=</span><span class="kc">True</span>
+    <span class="p">)</span>
+
+    <span class="n">sep</span> <span class="o">=</span> <span class="s1">'_'</span> <span class="k">if</span> <span class="n">separador</span> <span class="k">else</span> <span class="s1">''</span>
+
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">count</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">filename</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">filebase</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="n">ext</span><span class="si">}</span><span class="s1">'</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">filename</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="sa">f</span><span class="s1">'</span><span class="se">{{}}{{}}{{</span><span class="s1">:0&gt;</span><span class="si">{</span><span class="n">digits</span><span class="si">}</span><span class="se">}}</span><span class="s1">.</span><span class="se">{{}}</span><span class="s1">'</span>  <span class="c1"># pylint: disable=C0209</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">filebase</span><span class="p">,</span> <span class="n">sep</span><span class="p">,</span> <span class="n">count</span><span class="p">,</span> <span class="n">ext</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">_raise_if_exists</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'Nome sugerido: </span><span class="si">%s</span><span class="s1">'</span><span class="p">,</span> <span class="n">filebase</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="n">logging</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="incolume.py.utils.numerical"></a>
+    <div class="doc doc-contents first">
+
+        <p>numerical package.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="incolume.py.utils.numerical.milhar" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">milhar</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-cached"><code>cached</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Milhar separator.</p>
+<p>:param s: srt number
+:param sep: separator, default point
+:return: str with 's' separate with 'sep'</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>incolume/py/utils/numerical/core.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@lru_cache</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">milhar</span><span class="p">(</span><span class="n">s</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">sep</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">''</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Milhar separator.</span>
+
+<span class="sd">    :param s: srt number</span>
+<span class="sd">    :param sep: separator, default point</span>
+<span class="sd">    :return: str with 's' separate with 'sep'</span>
+<span class="sd">    """</span>
+    <span class="n">sep</span> <span class="o">=</span> <span class="n">sep</span> <span class="ow">or</span> <span class="s1">'.'</span>
+    <span class="n">group_size</span> <span class="o">=</span> <span class="mi">3</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">s</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">group_size</span>
+        <span class="k">else</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">milhar</span><span class="p">(</span><span class="n">s</span><span class="p">[:</span><span class="o">-</span><span class="n">group_size</span><span class="p">],</span><span class="w"> </span><span class="n">sep</span><span class="p">)</span><span class="si">}{</span><span class="n">sep</span><span class="si">}{</span><span class="n">s</span><span class="p">[</span><span class="o">-</span><span class="n">group_size</span><span class="p">:]</span><span class="si">}</span><span class="s1">'</span>
+    <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="incolume.py.utils.url"></a>
+    <div class="doc doc-contents first">
+
+        <p>url package.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="incolume.py.utils.url.check_url" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">check_url</span><span class="p">(</span><span class="n">url</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Check URL.</p>
+<p>:param url: Url to check.
+:return: True if valid URL.</p>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>check_url('http://www.example.com')
+True
+check_url('example.com')
+False
+check_url('https://localhost')
+True
+check_url('https://localhost:8080')
+True
+check_url('127.0.0.1')
+False
+check_url('http://127.0.0.1')
+True
+check_url('http://127.0.0.1:3141')
+True</p>
+</blockquote>
+</blockquote>
+</blockquote>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>incolume/py/utils/url/core.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">check_url</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Check URL.</span>
+
+<span class="sd">    :param url: Url to check.</span>
+<span class="sd">    :return: True if valid URL.</span>
+
+<span class="sd">    &gt;&gt;&gt; check_url('http://www.example.com')</span>
+<span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; check_url('example.com')</span>
+<span class="sd">    False</span>
+<span class="sd">    &gt;&gt;&gt; check_url('https://localhost')</span>
+<span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; check_url('https://localhost:8080')</span>
+<span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; check_url('127.0.0.1')</span>
+<span class="sd">    False</span>
+<span class="sd">    &gt;&gt;&gt; check_url('http://127.0.0.1')</span>
+<span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; check_url('http://127.0.0.1:3141')</span>
+<span class="sd">    True</span>
+<span class="sd">    """</span>
+    <span class="n">regex</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span>
+        <span class="sa">r</span><span class="s1">'^(?:http|ftp)s?://'</span>  <span class="c1"># http:// or https://</span>
+        <span class="sa">r</span><span class="s1">'(?:(?:[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?\.)'</span>
+        <span class="sa">r</span><span class="s1">'+(?:[A-Z]{2,6}\.?|[A-Z0-9-]{2,}\.?)|'</span>  <span class="c1"># domain...</span>
+        <span class="sa">r</span><span class="s1">'localhost|'</span>  <span class="c1"># localhost...</span>
+        <span class="sa">r</span><span class="s1">'\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})'</span>  <span class="c1"># ...or ip</span>
+        <span class="sa">r</span><span class="s1">'(?::\d+)?'</span>  <span class="c1"># optional port</span>
+        <span class="sa">r</span><span class="s1">'(?:/?|[/?]\S+)$'</span><span class="p">,</span>
+        <span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">regex</span><span class="p">,</span> <span class="n">url</span><span class="p">))</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="incolume.py.utils.url.identify_dom_url" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">identify_dom_url</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">lista_dominio</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">verboso</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Locate match standard on url by lista_dominio.</p>
+<p>:param url: referida url
+:param verboso: verbosity mode
+:param lista_dominio: lista com os dominios
+    default ['planalto', 'camara', 'senado']
+:return: dominio</p>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>identify_dom_url(
+...     'https://www2.camara.leg.br/legin/fed/carreg_sn/anterioresa1824/cartaregia-39331-10-julho-1818-569289-publicacaooriginal-92518-pe.html'
+... )
+'camara'</p>
+<p>identify_dom_url(
+...     'https://www.planalto.gov.br/ccivil_03/leis/lim/lim-26-8-1826.htm'
+... )
+'planalto'</p>
+<p>identify_dom_url(
+...     'http://legis.senado.leg.br/norma/416863/publicacao/15637291'
+... )
+'senado'</p>
+<p>identify_dom_url('https://www.google.com.br')
+''
+identify_dom_url('https://www.google.com.br', ['google'])
+'google'</p>
+<p>identify_dom_url('https://google.com', verboso=True)
+args:url=https://google.com, lista_dominio=['planalto', 'camara', 'senado']
+''</p>
+<p>identify_dom_url('https://google.com', ['google'], True)
+args: (url: https://google.com, lista_dominio: ['google'])
+'google'</p>
+</blockquote>
+</blockquote>
+</blockquote>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>incolume/py/utils/url/core.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span>
+<span class="normal">71</span>
+<span class="normal">72</span>
+<span class="normal">73</span>
+<span class="normal">74</span>
+<span class="normal">75</span>
+<span class="normal">76</span>
+<span class="normal">77</span>
+<span class="normal">78</span>
+<span class="normal">79</span>
+<span class="normal">80</span>
+<span class="normal">81</span>
+<span class="normal">82</span>
+<span class="normal">83</span>
+<span class="normal">84</span>
+<span class="normal">85</span>
+<span class="normal">86</span>
+<span class="normal">87</span>
+<span class="normal">88</span>
+<span class="normal">89</span>
+<span class="normal">90</span>
+<span class="normal">91</span>
+<span class="normal">92</span>
+<span class="normal">93</span>
+<span class="normal">94</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">identify_dom_url</span><span class="p">(</span>
+    <span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">lista_dominio</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">verboso</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Locate match standard on url by lista_dominio.</span>
+
+<span class="sd">    :param url: referida url</span>
+<span class="sd">    :param verboso: verbosity mode</span>
+<span class="sd">    :param lista_dominio: lista com os dominios</span>
+<span class="sd">        default ['planalto', 'camara', 'senado']</span>
+<span class="sd">    :return: dominio</span>
+
+<span class="sd">    &gt;&gt;&gt; identify_dom_url(</span>
+<span class="sd">    ...     'https://www2.camara.leg.br/legin/fed/carreg_sn/anterioresa1824/cartaregia-39331-10-julho-1818-569289-publicacaooriginal-92518-pe.html'</span>
+<span class="sd">    ... )</span>
+<span class="sd">    'camara'</span>
+
+<span class="sd">    &gt;&gt;&gt; identify_dom_url(</span>
+<span class="sd">    ...     'https://www.planalto.gov.br/ccivil_03/leis/lim/lim-26-8-1826.htm'</span>
+<span class="sd">    ... )</span>
+<span class="sd">    'planalto'</span>
+
+<span class="sd">    &gt;&gt;&gt; identify_dom_url(</span>
+<span class="sd">    ...     'http://legis.senado.leg.br/norma/416863/publicacao/15637291'</span>
+<span class="sd">    ... )</span>
+<span class="sd">    'senado'</span>
+
+<span class="sd">    &gt;&gt;&gt; identify_dom_url('https://www.google.com.br')</span>
+<span class="sd">    ''</span>
+<span class="sd">    &gt;&gt;&gt; identify_dom_url('https://www.google.com.br', ['google'])</span>
+<span class="sd">    'google'</span>
+
+<span class="sd">    &gt;&gt;&gt; identify_dom_url('https://google.com', verboso=True)</span>
+<span class="sd">    args:url=https://google.com, lista_dominio=['planalto', 'camara', 'senado']</span>
+<span class="sd">    ''</span>
+
+<span class="sd">    &gt;&gt;&gt; identify_dom_url('https://google.com', ['google'], True)</span>
+<span class="sd">    args: (url: https://google.com, lista_dominio: ['google'])</span>
+<span class="sd">    'google'</span>
+<span class="sd">    """</span>
+    <span class="n">lista_dominio</span> <span class="o">=</span> <span class="n">lista_dominio</span> <span class="ow">or</span> <span class="p">[</span><span class="s1">'planalto'</span><span class="p">,</span> <span class="s1">'camara'</span><span class="p">,</span> <span class="s1">'senado'</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">verboso</span><span class="p">:</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s1">'args:url=</span><span class="si">{</span><span class="n">url</span><span class="si">}</span><span class="s1">, lista_dominio=</span><span class="si">{</span><span class="n">lista_dominio</span><span class="si">}</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">dominio</span> <span class="ow">in</span> <span class="n">lista_dominio</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">dominio</span><span class="p">)</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">url</span><span class="p">):</span>
+            <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">dominio</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s1">''</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="incolume.py.utils.cpf"></a>
+    <div class="doc doc-contents first">
+
+        <p>cpf package.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="incolume.py.utils.cpf.format_cpf" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">format_cpf</span><span class="p">(</span><span class="n">ncpf</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Formata o CPF para o formato padrão XXX.XXX.XXX-XX.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>incolume/py/utils/cpf/core.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">format_cpf</span><span class="p">(</span><span class="n">ncpf</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Formata o CPF para o formato padrão XXX.XXX.XXX-XX."""</span>
+    <span class="n">ncpf</span> <span class="o">=</span> <span class="n">only_number</span><span class="p">(</span><span class="n">ncpf</span><span class="p">)</span>
+    <span class="n">cpf_length</span> <span class="o">=</span> <span class="mi">11</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ncpf</span><span class="p">)</span> <span class="o">!=</span> <span class="n">cpf_length</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">ncpf</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">ncpf</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="n">ncpf</span><span class="p">[</span><span class="mi">3</span><span class="p">:</span><span class="mi">6</span><span class="p">]</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="n">ncpf</span><span class="p">[</span><span class="mi">6</span><span class="p">:</span><span class="mi">9</span><span class="p">]</span><span class="si">}</span><span class="s1">-</span><span class="si">{</span><span class="n">ncpf</span><span class="p">[</span><span class="mi">9</span><span class="p">:]</span><span class="si">}</span><span class="s1">'</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="incolume.py.utils.cpf.get_inscription" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">get_inscription</span><span class="p">(</span><span class="n">ncpf</span><span class="p">,</span> <span class="n">count</span><span class="o">=-</span><span class="mi">6</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Gerador de inscrição a partir do CPF.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>incolume/py/utils/cpf/core.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_inscription</span><span class="p">(</span><span class="n">ncpf</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">6</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Gerador de inscrição a partir do CPF."""</span>
+    <span class="k">return</span> <span class="n">only_number</span><span class="p">(</span><span class="n">ncpf</span><span class="p">)[</span><span class="n">count</span><span class="p">:]</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="incolume.py.utils.cpf.only_number" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">only_number</span><span class="p">(</span><span class="n">ncpf</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Retira tudo que não for número do CPF ou CNPJ.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>incolume/py/utils/cpf/core.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">only_number</span><span class="p">(</span><span class="n">ncpf</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Retira tudo que não for número do CPF ou CNPJ."""</span>
+    <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">'[^0-9]'</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">ncpf</span><span class="p">))</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="incolume.py.utils.tools"></a>
+    <div class="doc doc-contents first">
+
+        <p>Package utils.tools.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="incolume.py.utils.tools.key_versions_2_sort" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">key_versions_2_sort</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">qdig</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">regex</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Sort by SemVer notation.</p>
+<p>:param regex: regex to version format.
+:param qdig: Quantity digits to sort.
+:param x: x[key, value] -&gt; 'git tag -ln' output
+:return: list sorted</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>incolume/py/utils/tools/core.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">key_versions_2_sort</span><span class="p">(</span>
+    <span class="n">x</span><span class="p">:</span> <span class="n">Collection</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">qdig</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">regex</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">''</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Sort by SemVer notation.</span>
+
+<span class="sd">    :param regex: regex to version format.</span>
+<span class="sd">    :param qdig: Quantity digits to sort.</span>
+<span class="sd">    :param x: x[key, value] -&gt; 'git tag -ln' output</span>
+<span class="sd">    :return: list sorted</span>
+<span class="sd">    """</span>
+    <span class="n">qdig</span> <span class="o">=</span> <span class="n">qdig</span> <span class="ow">or</span> <span class="mi">5</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="nb">tuple</span><span class="p">,</span> <span class="nb">list</span><span class="p">)):</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"'x' must be tuple or list."</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+    <span class="n">classifies</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">'post'</span><span class="p">:</span> <span class="mi">9</span> <span class="o">*</span> <span class="mi">10</span><span class="o">**</span><span class="n">qdig</span><span class="p">,</span>
+        <span class="s1">'rc'</span><span class="p">:</span> <span class="mi">8</span> <span class="o">*</span> <span class="mi">10</span> <span class="o">**</span> <span class="p">(</span><span class="n">qdig</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span>
+        <span class="s1">'alpha'</span><span class="p">:</span> <span class="mi">2</span> <span class="o">*</span> <span class="mi">10</span> <span class="o">**</span> <span class="p">(</span><span class="n">qdig</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span>
+        <span class="s1">'a'</span><span class="p">:</span> <span class="mi">2</span> <span class="o">*</span> <span class="mi">10</span> <span class="o">**</span> <span class="p">(</span><span class="n">qdig</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span>
+        <span class="s1">'dev'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="n">regex</span> <span class="o">=</span> <span class="n">regex</span> <span class="ow">or</span> <span class="sa">r</span><span class="s1">'(\d+)\.(\d+)\.(\d+)((-?\D+)(\d+))?'</span>
+    <span class="n">get_major_minor_patch_build</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">regex</span><span class="p">)</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">get_major_minor_patch_build</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_extract</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">get_major_minor_patch_build</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">values</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">AttributeError</span>
+        <span class="n">major</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># type: ignore[union-attr]</span>
+        <span class="n">minor</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>  <span class="c1"># type: ignore[union-attr]</span>
+        <span class="n">patch</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>  <span class="c1"># type: ignore[union-attr]</span>
+        <span class="n">build</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>  <span class="c1"># type: ignore[union-attr]</span>
+        <span class="n">build</span> <span class="o">=</span> <span class="n">build</span> <span class="ow">or</span> <span class="s1">'9'</span> <span class="o">*</span> <span class="n">qdig</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'values.group(5): </span><span class="si">%s</span><span class="s1">'</span><span class="p">,</span> <span class="n">values</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>  <span class="c1"># type: ignore[union-attr]</span>
+        <span class="n">plus</span> <span class="o">=</span> <span class="n">classifies</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+            <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">'[-.]'</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">values</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span><span class="o">.</span><span class="n">lower</span><span class="p">()),</span>  <span class="c1"># type: ignore[union-attr]</span>
+            <span class="mi">0</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'plus: </span><span class="si">%s</span><span class="s1">'</span><span class="p">,</span> <span class="n">plus</span><span class="p">)</span>
+        <span class="n">build</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">build</span><span class="p">)</span> <span class="o">+</span> <span class="n">plus</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">major</span><span class="si">:</span><span class="s1">0&gt;4</span><span class="si">}{</span><span class="n">minor</span><span class="si">:</span><span class="s1">0&gt;2</span><span class="si">}{</span><span class="n">patch</span><span class="si">:</span><span class="s1">0&gt;2</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="n">build</span><span class="si">:</span><span class="s1">0&gt;6</span><span class="si">}</span><span class="s1">'</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_extract</span><span class="p">()</span>
+    <span class="k">except</span> <span class="ne">AttributeError</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="incolume.py.utils.tools.logger" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">logger</span><span class="p">(</span><span class="n">str_format</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">datefmt</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">filelog</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Logger function for log.</p>
+<p>:str_format:
+:datefmt:
+:level: can be (logging.DEBUG, logging.INFO, logging.WARNING,
+   logging.ERROR, logging.CRITICAL)
+:filelog:</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>incolume/py/utils/tools/core.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">logger</span><span class="p">(</span>
+    <span class="n">str_format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">''</span><span class="p">,</span>
+    <span class="n">datefmt</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">''</span><span class="p">,</span>
+    <span class="n">level</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">filelog</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">logging</span><span class="o">.</span><span class="n">Logger</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Logger function for log.</span>
+
+<span class="sd">    :str_format:</span>
+<span class="sd">    :datefmt:</span>
+<span class="sd">    :level: can be (logging.DEBUG, logging.INFO, logging.WARNING,</span>
+<span class="sd">       logging.ERROR, logging.CRITICAL)</span>
+<span class="sd">    :filelog:</span>
+<span class="sd">    """</span>
+    <span class="n">str_format</span> <span class="o">=</span> <span class="n">str_format</span> <span class="ow">or</span> <span class="p">(</span>
+        <span class="s1">'</span><span class="si">%(asctime)s</span><span class="s1">;</span><span class="si">%(levelname)-8s</span><span class="s1">;</span><span class="si">%(name)s</span><span class="s1">;'</span>
+        <span class="s1">'</span><span class="si">%(module)s</span><span class="s1">;</span><span class="si">%(funcName)s</span><span class="s1">;</span><span class="si">%(message)s</span><span class="s1">'</span>
+    <span class="p">)</span>
+    <span class="n">datefmt</span> <span class="o">=</span> <span class="n">datefmt</span> <span class="ow">or</span> <span class="s1">'%Y/%m/</span><span class="si">%d</span><span class="s1"> %H:%M:%S %z'</span>
+    <span class="c1"># create logger</span>
+    <span class="n">level</span> <span class="o">=</span> <span class="n">level</span> <span class="ow">or</span> <span class="n">logging</span><span class="o">.</span><span class="n">DEBUG</span>
+    <span class="n">filelog</span> <span class="o">=</span> <span class="n">filelog</span> <span class="ow">or</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s1">'.py'</span><span class="p">)</span>
+
+    <span class="n">logging</span><span class="o">.</span><span class="n">basicConfig</span><span class="p">(</span>
+        <span class="n">filename</span><span class="o">=</span><span class="n">filelog</span><span class="p">,</span>
+        <span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="p">,</span>
+        <span class="nb">format</span><span class="o">=</span><span class="n">str_format</span><span class="p">,</span>
+        <span class="n">datefmt</span><span class="o">=</span><span class="n">datefmt</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">console</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">StreamHandler</span><span class="p">()</span>
+    <span class="n">formatter</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">Formatter</span><span class="p">(</span><span class="n">str_format</span><span class="p">)</span>
+    <span class="n">console</span><span class="o">.</span><span class="n">setFormatter</span><span class="p">(</span><span class="n">formatter</span><span class="p">)</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s1">''</span><span class="p">)</span><span class="o">.</span><span class="n">addHandler</span><span class="p">(</span><span class="n">console</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">()</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="incolume.py.utils.tools.namespace" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">namespace</span><span class="p">(</span><span class="n">package_name</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the namespace.</p>
+<p>Example:
+package_name='incolumepy.package.module'
+['incolumepy','incolumepy.package'].</p>
+<p>:param package_name: str
+:return: list</p>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>namespace('incolumepy.package.subpackage.module')
+['incolumepy', 'incolumepy.package', 'incolumepy.package.subpackage']</p>
+<p>namespace('incolumepy.package.module')
+['incolumepy', 'incolumepy.package']</p>
+<p>namespace('incolumepy.package')
+['incolumepy']</p>
+<p>namespace('incolumepy')
+['incolumepy']</p>
+</blockquote>
+</blockquote>
+</blockquote>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>incolume/py/utils/tools/core.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">151</span>
+<span class="normal">152</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span>
+<span class="normal">156</span>
+<span class="normal">157</span>
+<span class="normal">158</span>
+<span class="normal">159</span>
+<span class="normal">160</span>
+<span class="normal">161</span>
+<span class="normal">162</span>
+<span class="normal">163</span>
+<span class="normal">164</span>
+<span class="normal">165</span>
+<span class="normal">166</span>
+<span class="normal">167</span>
+<span class="normal">168</span>
+<span class="normal">169</span>
+<span class="normal">170</span>
+<span class="normal">171</span>
+<span class="normal">172</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span>
+<span class="normal">178</span>
+<span class="normal">179</span>
+<span class="normal">180</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span>
+<span class="normal">188</span>
+<span class="normal">189</span>
+<span class="normal">190</span>
+<span class="normal">191</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">namespace</span><span class="p">(</span><span class="n">package_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Return the namespace.</span>
+
+<span class="sd">    Example:</span>
+<span class="sd">    package_name='incolumepy.package.module'</span>
+<span class="sd">    ['incolumepy','incolumepy.package'].</span>
+
+<span class="sd">    :param package_name: str</span>
+<span class="sd">    :return: list</span>
+
+<span class="sd">    &gt;&gt;&gt; namespace('incolumepy.package.subpackage.module')</span>
+<span class="sd">    ['incolumepy', 'incolumepy.package', 'incolumepy.package.subpackage']</span>
+
+<span class="sd">    &gt;&gt;&gt; namespace('incolumepy.package.module')</span>
+<span class="sd">    ['incolumepy', 'incolumepy.package']</span>
+
+<span class="sd">    &gt;&gt;&gt; namespace('incolumepy.package')</span>
+<span class="sd">    ['incolumepy']</span>
+
+<span class="sd">    &gt;&gt;&gt; namespace('incolumepy')</span>
+<span class="sd">    ['incolumepy']</span>
+
+<span class="sd">    """</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'package_name=</span><span class="si">%s</span><span class="s1">'</span><span class="p">,</span> <span class="n">package_name</span><span class="p">)</span>
+    <span class="n">result</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">temp</span> <span class="o">=</span> <span class="s1">''</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">bits</span> <span class="o">=</span> <span class="n">package_name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">AttributeError</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">result</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">bits</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'bits=</span><span class="si">%s</span><span class="s1">'</span><span class="p">,</span> <span class="n">bits</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">bits</span>
+
+    <span class="k">for</span> <span class="n">bit</span> <span class="ow">in</span> <span class="n">bits</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+        <span class="n">temp</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">temp</span><span class="si">}</span><span class="s1">.</span><span class="si">{</span><span class="n">bit</span><span class="si">}</span><span class="s1">'</span> <span class="k">if</span> <span class="n">temp</span> <span class="k">else</span> <span class="n">bit</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'temp=</span><span class="si">%s</span><span class="s1">'</span><span class="p">,</span> <span class="n">temp</span><span class="p">)</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">temp</span><span class="p">)</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s1">'result=</span><span class="si">%s</span><span class="s1">'</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="incolume.py.utils.tools.read" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">read</span><span class="p">(</span><span class="o">*</span><span class="n">rnames</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return content from file informed in '*rnames'.</p>
+<p>:param rnames:
+:return:</p>
+<blockquote>
+<blockquote>
+<p>read(os.path.dirname(<strong>file</strong>), 'version.txt')
+'0.9.4'</p>
+<p>read(os.path.dirname(<strong>file</strong>), 'README')
+'incolumepy.utils'</p>
+</blockquote>
+</blockquote>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>incolume/py/utils/tools/core.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@deprecated</span><span class="p">(</span>
+    <span class="n">reason</span><span class="o">=</span><span class="s1">'Use pathlib.Path.read_text or pathlib.Path.read_bytes.'</span><span class="p">,</span>
+    <span class="n">version</span><span class="o">=</span><span class="s1">'2.6.0a0'</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="o">*</span><span class="n">rnames</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return content from file informed in '*rnames'.</span>
+
+<span class="sd">    :param rnames:</span>
+<span class="sd">    :return:</span>
+<span class="sd">    &gt;&gt; read(os.path.dirname(__file__), 'version.txt')</span>
+<span class="sd">    '0.9.4'</span>
+
+<span class="sd">    &gt;&gt; read(os.path.dirname(__file__), 'README')</span>
+<span class="sd">    'incolumepy.utils'</span>
+
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="o">*</span><span class="n">rnames</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="incolume.py.utils.tools.update_changelog" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">update_changelog</span><span class="p">(</span><span class="n">changelog_file</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">urlcompare</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Update Changelog.md file.</p>
+<p>:param urlcompare: url compare from repository of project.
+:param reverse: bool.
+:param changelog_file:  changelog full filename.
+:return:</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>incolume/py/utils/tools/core.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span>
+<span class="normal">71</span>
+<span class="normal">72</span>
+<span class="normal">73</span>
+<span class="normal">74</span>
+<span class="normal">75</span>
+<span class="normal">76</span>
+<span class="normal">77</span>
+<span class="normal">78</span>
+<span class="normal">79</span>
+<span class="normal">80</span>
+<span class="normal">81</span>
+<span class="normal">82</span>
+<span class="normal">83</span>
+<span class="normal">84</span>
+<span class="normal">85</span>
+<span class="normal">86</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@deprecated</span><span class="p">(</span>
+    <span class="n">reason</span><span class="o">=</span><span class="s1">'Use incolumepy.utils.changelog.update_changelog'</span><span class="p">,</span>
+    <span class="n">version</span><span class="o">=</span><span class="s1">'2.6.0-alpha.4'</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">update_changelog</span><span class="p">(</span>
+    <span class="n">changelog_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">reverse</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">urlcompare</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">''</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Update Changelog.md file.</span>
+
+<span class="sd">    :param urlcompare: url compare from repository of project.</span>
+<span class="sd">    :param reverse: bool.</span>
+<span class="sd">    :param changelog_file:  changelog full filename.</span>
+<span class="sd">    :return:</span>
+<span class="sd">    """</span>
+    <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s1">'This function was replaced. '</span>
+        <span class="s1">'Use incolumepy.utils.changelog.update_changelog'</span>
+    <span class="p">)</span>
+    <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
+        <span class="n">msg</span><span class="p">,</span>
+    <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="incolume.py.utils.cli"></a>
+    <div class="doc doc-contents first">
+
+        <p>cli package.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
