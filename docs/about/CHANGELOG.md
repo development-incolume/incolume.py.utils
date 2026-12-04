@@ -25,34 +25,19 @@ This file was automatically generated for [incolume.py.changelog](https://github
   - Em caso de vulnerabilidades.;
   - Em caso de vulnerabilidades.;
 
-## [Unreleased]	 &#8212; 	2025-09-06:
+## [Unreleased]	 &#8212; 	2026-12-02:
 ### Added
   - Compatibilidade com Python 3.12, 3.13, 3.14 e 3.15;
-  - Recuperacao total do projeto arquivado incolumepy.utils;
-  - Ferramentas de lint: pylint, ruff, blue, isort;
 ### Deprecated
-  - Compatibilidade com Python 3.11 (sera removida na proxima stable).;
-  - Compatibilidade com Python 3.8;
-  - Changelog_header marcado como obsoleto;
-  - Changelog_footer marcado como obsoleto;
   - Gerenciador poetry sera removido em versao futura;
   - Migre para uv;
-  - Utils.changelog;
-### Fixed
-  - Correcao na automacao make clean;
-  - Correcao na captura de data do git commit;
-  - Correcao na captura de git log sem mensagem;
-### Removed
-  - Desativado compatibilidade com python 3.7;
-  - Desativado ambiente tox para Python 3.7;
-### Security
-  - Estudo de compatibilidade com Python 3.12;
+  - Compatibilidade com Python 3.11 (sera removida na proxima stable).;
+
+## [3.4.0]	 &#8212; 	2026-12-04:
 ### Changed
-  - Migrado projeto gitlab para github atualizacao do namespace de incolumepy.utils para incolume.py.utils;
-  - Suite de documentacao sphinx substituida para MKDocs;
-  - Recuperacao do projeto incolumepy.utils como incolume.py.utils;
-  - Obsoleted: Python 3.8 descontinuado;
-  - Python 3.9 descontinuado;
+  - Publicação no PyPI automatizada no fluxo de release por tag.;
+### Fixed
+  - Publicação no PyPI restabelecida com a distribuição incolumepy.utils (3.4.0), nome aceito pelo PyPI;
 
 ## [3.3.1]	 &#8212; 	2026-11-30:
 ### Changed
@@ -90,12 +75,13 @@ This file was automatically generated for [incolume.py.changelog](https://github
   - Módulos reestruturados e nomenclatura padronizada;
   - Suporte a versões antigas do Python descontinuado (3.7, 3.8, 3.9 e 3.10);
   - Quality assurance com lint, tipagem e testes automatizados;
+  - Ruff mantido como ferramenta de lint;
 ### Fixed
   - Divulgação de métodos públicos;
   - Lint e formatação de código;
 ### Removed
   - Compatibilidade com versões obsoletas do Python (3.7, 3.8, 3.9 e 3.10);
-  - Ferramentas substituídas (blue, black e pylint);
+  - Pylint, blue, isort e black removidos;
 
 ## [3.1.0]	 &#8212; 	2026-03-16:
 ### Deprecated
@@ -569,5 +555,6 @@ This file was automatically generated for [incolume.py.changelog](https://github
 [3.2.2]: https://github.com/development-incolume/incolume.py.utils/compare/3.2.1...3.2.2
 [3.3.0]: https://github.com/development-incolume/incolume.py.utils/compare/3.2.2...3.3.0
 [3.3.1]: https://github.com/development-incolume/incolume.py.utils/compare/3.3.0...3.3.1
-[Unreleased]: https://github.com/development-incolume/incolume.py.utils/compare/3.3.1...Unreleased
+[3.4.0]: https://github.com/development-incolume/incolume.py.utils/compare/3.3.1...3.4.0
+[Unreleased]: https://github.com/development-incolume/incolume.py.utils/compare/3.4.0...Unreleased
 [WIP]: https://github.com/development-incolume/incolume.py.utils/compare/Unreleased...WIP
