@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - '[0-9]*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag a publicar (ex.: 3.4.1)'
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -15,10 +21,20 @@ jobs:
     environment:
       name: pypi
       url: https://pypi.org/p/incolumepy.utils
+    permissions:
+      contents: write
+      # Obrigatório para Trusted Publishing (OIDC).
+      id-token: write
 
     steps:
+      - name: Resolve release tag
+        id: release
+        run: echo "tag=${{ inputs.tag || github.ref_name }}" >> "$GITHUB_OUTPUT"
+
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.release.outputs.tag }}
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -34,10 +50,12 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.release.outputs.tag }}
           files: dist/*
           generate_release_notes: true
 
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
-          password: ${{ secrets.PYPI_API_TOKEN }}
+          # Gera e envia a publish attestation junto com cada arquivo.
+          attestations: true
