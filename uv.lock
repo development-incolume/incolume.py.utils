@@ -1164,7 +1164,7 @@ wheels = [
 
 [[package]]
 name = "incolumepy-utils"
-version = "3.5.0.dev2"
+version = "3.5.0a1"
 source = { editable = "." }
 dependencies = [
     { name = "click" },
